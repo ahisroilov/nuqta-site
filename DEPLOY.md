@@ -5,10 +5,10 @@ Target: **Cloudflare Pages**, project `motiif`, custom domains `motiif.one` + `w
 | Phase | State |
 |---|---|
 | 1. Audit | **done** (2026-12-17) |
-| 2. Prepare the repo | **done** (2026-12-17), not committed or pushed yet |
-| 3. First deploy (`*.pages.dev`, Git integration) | not started |
-| 4. Domain | not started |
-| 5. Cleanup | not started |
+| 2. Prepare the repo | **done** (2026-12-17), commit `adc2bc5` on `main` |
+| 3. First deploy (`*.pages.dev`, Git integration) | **done** (2026-12-17), `https://motiif.pages.dev` |
+| 4. Domain | **done** (2026-12-17): `motiif.one` + `www.motiif.one` on Cloudflare over HTTPS |
+| 5. Cleanup | in progress (2026-12-17) |
 
 ## Phase 1 - Audit (2026-12-17)
 
@@ -86,7 +86,7 @@ GitHub Pages is unaffected except that after the push it also serves the new fil
 - Host `nuqta.zyrak.uz` and `www.motiif.one` + `/guide?x=1`: 301 → `https://motiif.one/guide?x=1`. Host `motiif.one`: 200.
 - Headers: HSTS as above, `Cache-Control: public, max-age=0, must-revalidate`. Home page: no console errors.
 
-## Phase 3 - First deploy (to do)
+## Phase 3 - First deploy (done 2026-12-17)
 
 1. Commit the Phase 2 files and push `main` (Cloudflare builds from GitHub, so the files must be pushed).
 2. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → authorize
@@ -96,7 +96,61 @@ GitHub Pages is unaffected except that after the push it also serves the new fil
 4. Save and deploy → site at `https://motiif.pages.dev`.
 5. Check: every page, 404, redirects (`/guide.html`), console, Polar links.
 
+**Pitfall (first attempt, 2026-12-17):** the dashboard's default **Create** flow makes a **Worker**, not a
+Pages project. Its build ran `npm run build` fine, then a "deploy command" `npx wrangler deploy`, which
+fails: `Missing entry-point to Worker script or to assets directory` (wrangler also warned that this is a
+Pages project). Fix: delete that Worker and create the project through the **Pages** path
+("Import an existing Git repository"); a Pages project has no deploy command field.
+
+### Phase 3 results (2026-12-17, `https://motiif.pages.dev`)
+
+- `/`, `/guide`, `/changelog`, `/privacy`: 200, HTML byte-identical to `main` (no injected scripts).
+- CSS, JS, icon, fonts, wallpaper, medal SVGs: 200. `/guide.html`: 308 → `/guide`.
+- `/nope`: 404 with `404.html`. `/package.json`, `/DEPLOY.md`, `/CNAME`: 404.
+- Headers: HSTS present, `Cache-Control: public, max-age=0, must-revalidate`.
+- Polar checkout: every page links to the same `https://buy.polar.sh/polar_cl_n5zw…` (3× home, 1× each other page).
+- Browser: all four pages load with no console errors.
+
+## Phase 4 - Domain (case a: nameservers on Cloudflare)
+
+1. Cloudflare → **Add a domain** → `motiif.one` (Free plan). The DNS scan found **0 records** (the ahost
+   zone was empty). Add **no** records by hand: the Pages project creates them in step 4.
+   No MX needed (the site has no `@motiif.one` mail; contact is a Gmail address).
+2. **Continue to activation** → Cloudflare shows two nameservers (`*.ns.cloudflare.com`).
+3. At the registrar (ahost.uz) → domain `motiif.one` → Nameservers: replace `dns1.ahost.uz`,
+   `dns2.ahost.uz`, `ns1.ahost.cloud`, `ns2.ahost.cloud` with the two Cloudflare ones. If DNSSEC is on at
+   ahost, turn it off first. Wait for the zone to show **Active** (minutes to a few hours).
+4. Pages project `motiif` → **Custom domains** → **Set up a custom domain** → `motiif.one` → Activate
+   (Cloudflare adds a proxied CNAME `motiif.one → motiif.pages.dev`). Repeat for `www.motiif.one`.
+   - 2026-12-17: registry now lists `aaden.ns.cloudflare.com`, `meiling.ns.cloudflare.com` (seen via 1.1.1.1);
+     zone still has no records, so `motiif.one` has no A/CNAME until step 4.
+   - 2026-12-17: `motiif.one` custom domain Active, SSL enabled. Public DNS: A `104.21.4.215`, `172.67.132.131`
+     (+ AAAA), proxied. Checks (pinned to that IP): `/`, `/guide`, `/changelog`, `/privacy` 200; `/guide.html` 308;
+     `/nope` 404; `http://` → 301 `https://`; TLS certificate verifies; `Server: cloudflare`; HSTS present.
+     An office proxy (squid) may keep its cached "no records" answer for a while - not a site problem.
+     `www.motiif.one` (added later the same day): A `104.21.4.215`, `172.67.132.131`, proxied; `https://www.motiif.one/`
+     → 301 `https://motiif.one/`, path and query kept (`/guide?x=1`); `http://www` → `https://www` → apex; TLS verifies.
+     The office proxy resolved `motiif.one` normally again (200) by the time of the www check.
+5. `www` → apex: already done by `functions/_middleware.js` (301). No redirect rule needed.
+6. Later (redirect of the old domain): add `nuqta.zyrak.uz` as a third custom domain, then at the
+   `zyrak.uz` DNS change `nuqta` CNAME from `ahisroilov.github.io` to `motiif.pages.dev`.
+
 ### Domain note for Phase 4
 
 Cloudflare Pages can attach an **apex** domain (`motiif.one`) only when the domain's nameservers are on
 Cloudflare. Option (b) "keep registrar DNS + CNAME" works for `www.motiif.one` only.
+
+## Phase 5 - Cleanup (started 2026-12-17)
+
+- [x] No `netlify.toml` or Netlify-only code exists in the repo - nothing to remove.
+- [x] README rewritten for Cloudflare Pages.
+- [ ] Netlify: delete the site `nuqtasite.netlify.app` (user, in Netlify → Site configuration → Delete site).
+  Safe: nothing links to it and its files are a copy of `main`.
+- [ ] `nuqta.zyrak.uz` (user): add it as a custom domain on project `motiif`; at the `zyrak.uz` DNS change
+  `nuqta` CNAME `ahisroilov.github.io` → `motiif.pages.dev`. Then verify it 301s to `https://motiif.one`
+  with path kept (the app's Buy button opens `https://nuqta.zyrak.uz/#pricing`).
+- [ ] After that check: turn off GitHub Pages (repo Settings → Pages → Unpublish / source None) and
+  delete the `CNAME` file.
+- [ ] Separate, app repo: change the Buy link in `src/windows/welcome/Welcome.svelte` to
+  `https://motiif.one/#pricing` in the next release.
+
