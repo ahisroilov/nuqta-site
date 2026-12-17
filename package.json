@@ -1,0 +1,9 @@
+{
+  "name": "motif-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "deploy:cf": "npm run build && npx wrangler pages deploy dist --project-name motiif"
+  }
+}
