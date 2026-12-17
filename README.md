@@ -9,5 +9,7 @@ every push to `main` runs `npm run build`, which copies the public files into `d
 - Local preview: `npm run build` then `npx wrangler pages dev dist`
 - Manual deploy (fallback): `npm run deploy:cf`
 - When `style.css` or `app.js` change, bump their `?v=` in every page.
+- Price: $9.99 launch price until 2027-03-01, then $14.99. On March 1 change it in Polar and in `index.html`
+  (meta description, og:description, hero line, pricing block, FAQ, final button).
 
 Migration history and exact settings: [DEPLOY.md](DEPLOY.md).

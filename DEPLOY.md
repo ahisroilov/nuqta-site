@@ -144,8 +144,7 @@ Cloudflare. Option (b) "keep registrar DNS + CNAME" works for `www.motiif.one` o
 
 - [x] No `netlify.toml` or Netlify-only code exists in the repo - nothing to remove.
 - [x] README rewritten for Cloudflare Pages.
-- [ ] Netlify: delete the site `nuqtasite.netlify.app` (user, in Netlify → Site configuration → Delete site).
-  Safe: nothing links to it and its files are a copy of `main`.
+- [x] Netlify site `nuqtasite.netlify.app` deleted by the user (2026-12-17).
 - [ ] `nuqta.zyrak.uz` (user): add it as a custom domain on project `motiif`; at the `zyrak.uz` DNS change
   `nuqta` CNAME `ahisroilov.github.io` → `motiif.pages.dev`. Then verify it 301s to `https://motiif.one`
   with path kept (the app's Buy button opens `https://nuqta.zyrak.uz/#pricing`).
