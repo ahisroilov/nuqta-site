@@ -47,12 +47,12 @@
     }
     // [day, start, end, kind, title, time line]
     var B = [
-      [0, 7.5, 8, 'done', 'Read 20 pages'], [0, 8.25, 8.5, 'ev', 'Standup'], [0, 9, 9.75, 'done', 'Weekly planning'],
+      [0, 7.5, 8, 'done', 'Read 20 pages'], [0, 9, 9.75, 'done', 'Weekly planning'],
       [0, 10, 11.4, 'done multi', 'Write the launch email', '10:00 - 11:24 · 2 sessions'], [0, 14, 14.7, 'done', 'Review pull requests'],
-      [1, 7.5, 8, 'done', 'Read 20 pages'], [1, 9, 10.8, 'done multi', 'Design the pricing page', '09:00 - 10:48 · 2 sessions'], [1, 14, 15, 'ev', 'Design review', '14:00 - 15:00'], [1, 15.2, 15.7, 'done', 'Reply to design notes'],
-      [2, 7.5, 8, 'done', 'Read 20 pages'], [2, 8.5, 8.75, 'ev', 'Standup'], [2, 9.25, 10.9, 'done multi', 'Fix the sync bug', '09:15 - 10:54'], [2, 16, 16.45, 'done', 'Client call notes'],
-      [3, 7.5, 8, 'done', 'Read 20 pages'], [3, 9, 10.5, 'done multi', 'Record the demo', '09:00 - 10:30'], [3, 12.5, 13.5, 'ev', 'Lunch with Sam', '12:30 - 13:30'], [3, 13.6, 14.1, 'done', 'Update the changelog'], [3, 15, 15.75, 'done', 'Plan the workshop'],
-      [4, 7.5, 8, 'done', 'Read 20 pages'], [4, 11.5, 12.25, 'ev', 'Product sync', '11:30 - 12:15'], [4, 14.8, 15.17, 'act', 'Write the quarterly report'],
+      [1, 7.5, 8, 'done', 'Read 20 pages'], [1, 9, 10.8, 'done multi', 'Design the pricing page', '09:00 - 10:48 · 2 sessions'], [1, 15.2, 15.7, 'done', 'Reply to design notes'],
+      [2, 7.5, 8, 'done', 'Read 20 pages'], [2, 9.25, 10.9, 'done multi', 'Fix the sync bug', '09:15 - 10:54'], [2, 16, 16.45, 'done', 'Client call notes'],
+      [3, 7.5, 8, 'done', 'Read 20 pages'], [3, 9, 10.5, 'done multi', 'Record the demo', '09:00 - 10:30'], [3, 13.6, 14.1, 'done', 'Update the changelog'], [3, 15, 15.75, 'done', 'Plan the workshop'],
+      [4, 7.5, 8, 'done', 'Read 20 pages'], [4, 14.8, 15.17, 'act', 'Write the quarterly report'],
       [4, 16.5, 17.25, 'plan', 'Prepare the slides', '16:30 - 17:15'], [4, 17.5, 18, 'plan', 'Call the bank'], [4, 18.5, 19.5, 'plan rep', 'Gym', '18:30 - 19:30'],
       [5, 10, 10.75, 'plan', 'Plan next week'], [6, 9.5, 10.25, 'plan', 'Long walk']
     ];
@@ -89,8 +89,8 @@
         chips = '<span class="mc fo"><span class="t">now</span> Quarterly report</span><span class="mc"><span class="t">16:30</span> Slides</span><span class="m-more">+3 more</span>';
       } else if (!out_) {
         if (day === 23) chips += '<span class="mc"><span class="t">09:00</span> Newsletter</span>';
-        if (day === 24) chips += '<span class="mc ev"><span class="t">11:30</span> Dentist</span>';
-        if (day === 25) chips += '<span class="mc ev">Conference</span>';
+        if (day === 24) chips += '<span class="mc"><span class="t">11:30</span> Renew passport</span>';
+        if (day === 25) chips += '<span class="mc">Write API docs</span>';
         if (dow === 0 || dow === 2 || dow === 4) chips += '<span class="mc up"><span class="t">18:30</span> Gym</span>';
       }
       out += '<div class="' + cls + '"><div class="d">' + (day === 20 ? '<b>20</b>' : label) + (focus ? '<small>' + focus + '</small>' : '') + '</div>' + chips + '</div>';
