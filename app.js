@@ -1,5 +1,5 @@
 // Motif site: scaled illustrations, scroll reveals and the small live bits
-// (hero Command bar typing, notch timer). No libraries.
+// (hero video, Command bar typing, notch timer). No libraries.
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -189,6 +189,26 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }, { threshold: 0.15 }).observe(root.parentElement);
     } else start();
+  });
+
+  // ---- Hero video: plays only while it is on screen; with reduced motion it
+  // is a still frame (the Command bar with the task typed).
+  document.querySelectorAll('video[data-loop]').forEach(function (v) {
+    if (reduce) {
+      v.removeAttribute('autoplay');
+      v.preload = 'none';
+      v.poster = v.dataset.still;
+      v.load(); // back to the poster if it had already started
+      return;
+    }
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) { v.pause(); return; }
+        var p = v.play();
+        if (p) p.catch(function () {}); // autoplay refused: the poster stays
+      });
+    }, { threshold: 0.1 }).observe(v);
   });
 
   // ---- Reveal on scroll.
