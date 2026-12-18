@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "notes": [
+    "Motif now updates itself: it looks for a new version once a week, and you can check any time in Settings."
+  ],
+  "windows": {
+    "file": "Motif_1.0.0_x64-setup.exe",
+    "signature": "untrusted comment: signature from tauri secret key\nRURAoGNc1qRG5wPsc9R07BIdXRvAB8+I5fzrwKmeZe0a8jF27aTC+tuJgxFSzEaNI3NniGIpDjP7t14e19yOKDBlHWI/LKHr2QA=\ntrusted comment: timestamp:1797602430\tfile:Motif_1.0.0_x64-setup.exe\tversion:1.0.0\nSuM07CiAJsYMT/A19Sfr79/csNvsIuwV2DUXDGiYu7nuRwcsZERGmseqm5MCdnUyT9YSW0W7M6XV0l3hVoWKDw==\n"
+  }
+}

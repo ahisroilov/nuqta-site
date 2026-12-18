@@ -1,3 +1,7 @@
 # Same HSTS header Netlify sent (see DEPLOY.md).
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+# App updates: read by Motif itself, not for search engines.
+/updates/*
+  X-Robots-Tag: noindex
