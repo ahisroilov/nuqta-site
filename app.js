@@ -1,5 +1,5 @@
 // Motif site: scaled illustrations, scroll reveals and the small live bits
-// (hero video, Command bar typing, notch timer). No libraries.
+// (the hero video). No libraries.
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -13,14 +13,9 @@
       var w = +el.dataset.w || m.offsetWidth;
       var h = +el.dataset.h || m.offsetHeight;
       var max = +el.dataset.max || 1;
-      var crop = +el.dataset.crop || 0;
-      var cropped = crop && el.clientWidth < 700;
-      var s = Math.min(max, el.clientWidth / (cropped ? crop : w));
+      var s = Math.min(max, el.clientWidth / w);
       var centred = el.classList.contains('c');
-      var shift = cropped ? 'translateX(' + (-(w - crop) / 2) * s + 'px) ' : '';
-      m.style.transform = shift + (centred ? 'translateX(-50%) ' : '') + 'scale(' + s + ')';
-      el.style.overflow = cropped ? 'hidden' : '';
-      el.style.borderRadius = cropped ? '16px' : '';
+      m.style.transform = (centred ? 'translateX(-50%) ' : '') + 'scale(' + s + ')';
       if (centred) m.style.transformOrigin = '50% 0';
       el.style.height = Math.ceil(h * s) + 'px';
     });
@@ -45,16 +40,17 @@
       hrs += '<div class="hr" style="top:' + hourTop + 'px"></div>';
       hours += '<span' + nearNow + ' style="top:' + hourTop + 'px">' + (h < 10 ? '0' : '') + h + ':00</span>';
     }
-    // [day, start, end, kind, title, time line]
+    // [day, start, end, kind, title, time line]. The done blocks add up to the
+    // day totals above and to the week's line in index.html.
     var B = [
-      [0, 7.5, 8, 'done', 'Read 20 pages'], [0, 9, 9.75, 'done', 'Weekly planning'],
-      [0, 10, 11.4, 'done multi', 'Write the launch email', '10:00 - 11:24 · 2 sessions'], [0, 14, 14.7, 'done', 'Review pull requests'],
-      [1, 7.5, 8, 'done', 'Read 20 pages'], [1, 9, 10.8, 'done multi', 'Design the pricing page', '09:00 - 10:48 · 2 sessions'], [1, 15.2, 15.7, 'done', 'Reply to design notes'],
-      [2, 7.5, 8, 'done', 'Read 20 pages'], [2, 9.25, 10.9, 'done multi', 'Fix the sync bug', '09:15 - 10:54'], [2, 16, 16.45, 'done', 'Client call notes'],
-      [3, 7.5, 8, 'done', 'Read 20 pages'], [3, 9, 10.5, 'done multi', 'Record the demo', '09:00 - 10:30'], [3, 13.6, 14.1, 'done', 'Update the changelog'], [3, 15, 15.75, 'done', 'Plan the workshop'],
-      [4, 7.5, 8, 'done', 'Read 20 pages'], [4, 14.8, 15.17, 'act', 'Write the quarterly report'],
-      [4, 16.5, 17.25, 'plan', 'Prepare the slides', '16:30 - 17:15'], [4, 17.5, 18, 'plan', 'Call the bank'], [4, 18.5, 19.5, 'plan rep', 'Gym', '18:30 - 19:30'],
-      [5, 10, 10.75, 'plan', 'Plan next week'], [6, 9.5, 10.25, 'plan', 'Long walk']
+      [0, 9, 9.67, 'done', 'Plan the week'], [0, 10, 11.5, 'done', 'Rewrite the install guide', '10:00 - 11:30'],
+      [0, 14, 14.75, 'done', 'Review two pull requests'], [0, 16.17, 16.42, 'done', 'Pay the electricity bill'],
+      [1, 8.5, 10.33, 'done multi', 'Design the pricing page', '08:30 - 10:20 · 2 sessions'], [1, 11, 11.5, 'done', 'Answer support emails'], [1, 15.17, 15.67, 'done', 'Sketch a tray icon'],
+      [2, 9.25, 10.92, 'done multi', 'Fix the sync bug', '09:15 - 10:55 · 2 sessions'], [2, 13.5, 14, 'done', 'Write release notes'], [2, 16, 16.42, 'done', 'Call the landlord'],
+      [3, 9, 10.67, 'done multi', 'Record the demo', '09:00 - 10:40 · 2 sessions'], [3, 11.25, 11.75, 'done', 'Update the changelog'], [3, 14, 14.75, 'done', 'Sort out tax papers'], [3, 17, 17.33, 'done', 'Order a desk lamp'],
+      [4, 9.33, 9.98, 'done', 'Read chapter 4'], [4, 14.8, 15.17, 'act', 'Write the quarterly report'],
+      [4, 16.5, 17.25, 'plan', 'Rehearse the talk', '16:30 - 17:15'], [4, 17.5, 18, 'plan', 'Call the bank'], [4, 18.5, 19.5, 'plan rep', 'Gym', '18:30 - 19:30'],
+      [5, 10, 10.75, 'plan', 'Clean the bike'], [6, 9.5, 10.25, 'plan', 'Long walk']
     ];
     var blocks = '';
     B.forEach(function (b) {
@@ -72,25 +68,34 @@
   function month(el) {
     var wd = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
     var out = wd.map(function (d) { return '<div class="wd">' + d + '</div>'; }).join('');
-    var done = ['Read 20 pages', 'Draft the blog post', 'Fix the onboarding bug', 'Write API docs', 'Interview notes', 'Plan the sprint', 'Answer emails'];
+    // Day: [minutes in focus, finished tasks shown, "+n more"]; '~' = dropped.
+    var D = {
+      1: [25, 'Plan November'], 2: [170, 'Set up the test laptop', 'Write API docs', 1], 3: [205, 'Write API docs', 'Fix the login crash'],
+      4: [140, 'Interview notes', 'Answer support emails'], 5: [225, 'Draft the blog post', 'Fix the tray icon', 2], 6: [95, 'Look back at the week'],
+      7: [0, 'Repair the bike'], 9: [180, 'Plan the week', 'Refactor the timer', 1], 10: [215, 'Test on a slow PC', 'Edit the blog post', 1],
+      11: [130, 'Translate the FAQ', 'Buy printer paper'], 12: [60, 'Read the contract', '~Redo the logo'], 13: [160, 'Send two invoices', 'Look back at the week'],
+      14: [40, 'Back up the photos'], 15: [0, 'Cook for the week'], 16: [190, 'Plan the week', 'Rewrite the install guide', 2],
+      17: [160, 'Design the pricing page', 'Answer support emails', 1], 18: [145, 'Fix the sync bug', 'Write release notes', 1], 19: [185, 'Record the demo', 'Update the changelog', 2]
+    };
+    var span = function (m) { return m < 60 ? m + 'm' : Math.floor(m / 60) + 'h ' + (m % 60 < 10 ? '0' : '') + m % 60 + 'm'; };
     for (var i = 0; i < 35; i++) {
       var day = i - 5; // Oct 26 = -5 .. Nov 29 = 29
       var label = day < 1 ? 26 + i : day;
       var out_ = day < 1, cls = 'cell' + (out_ ? ' out' : '') + (day === 20 ? ' td' : '');
       var dow = i % 7, chips = '', focus = '';
       if (!out_ && day < 20) {
-        focus = dow < 5 ? '2h 55m' : '30m';
-        chips += '<span class="mc dn">Read 20 pages</span>';
-        if (dow < 5) chips += '<span class="mc dn">' + done[day % done.length] + '</span>';
-        if (day === 12) chips = '<span class="mc dn">Read 20 pages</span><span class="mc dr">Old idea</span>';
-        if (dow === 0 || dow === 2) chips += '<span class="m-more">+1 more</span>';
+        (D[day] || [0]).forEach(function (x, n) {
+          if (!n) focus = x ? span(x) : '';
+          else if (typeof x === 'number') chips += '<span class="m-more">+' + x + ' more</span>';
+          else chips += '<span class="mc ' + (x[0] === '~' ? 'dr' : 'dn') + '">' + x.replace('~', '') + '</span>';
+        });
       } else if (day === 20) {
         focus = '1h 01m';
-        chips = '<span class="mc fo"><span class="t">now</span> Quarterly report</span><span class="mc"><span class="t">16:30</span> Slides</span><span class="m-more">+3 more</span>';
+        chips = '<span class="mc fo"><span class="t">now</span> Quarterly report</span><span class="mc"><span class="t">16:30</span> Rehearse</span><span class="m-more">+3 more</span>';
       } else if (!out_) {
         if (day === 23) chips += '<span class="mc"><span class="t">09:00</span> Newsletter</span>';
         if (day === 24) chips += '<span class="mc"><span class="t">11:30</span> Renew passport</span>';
-        if (day === 25) chips += '<span class="mc">Write API docs</span>';
+        if (day === 25) chips += '<span class="mc">Try the new mic</span>';
         if (dow === 0 || dow === 2 || dow === 4) chips += '<span class="mc up"><span class="t">18:30</span> Gym</span>';
       }
       out += '<div class="' + cls + '"><div class="d">' + (day === 20 ? '<b>20</b>' : label) + (focus ? '<small>' + focus + '</small>' : '') + '</div>' + chips + '</div>';
@@ -126,69 +131,6 @@
   document.querySelectorAll('.medal-strip').forEach(function (s) {
     var t = s.querySelector('.medal-track');
     if (t && !reduce) { var c = t.cloneNode(true); c.setAttribute('aria-hidden', 'true'); s.appendChild(c); }
-  });
-
-  // ---- Notch timers (count up, mm:ss).
-  document.querySelectorAll('[data-timer]').forEach(function (el) {
-    var p = el.dataset.timer.split(':'), s = +p[0] * 60 + +p[1];
-    if (reduce) return;
-    setInterval(function () {
-      s += 1;
-      el.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-    }, 1000);
-  });
-
-  // ---- "From anywhere" demo: shortcut → Command bar → type → Enter → Esc, looped
-  // while on screen (a still frame with reduced motion).
-  document.querySelectorAll('[data-fs]').forEach(function (root) {
-    var section = root.closest('section');
-    var steps = section ? section.querySelectorAll('.fs-steps li') : [];
-    var typed = root.querySelector('.fs-typed'), ph = root.querySelector('.fs-bar .ph'), toks = root.querySelector('.fs-tokens');
-    var key = function (k) { return root.querySelector('[data-k="' + k + '"]'); };
-    var grp = function (g) { return root.querySelector('[data-g="' + g + '"]'); };
-    var text = 'Call the bank ~15m';
-    var step = function (n) { steps.forEach(function (s) { s.classList.toggle('on', +s.dataset.s === n); }); };
-    var setText = function (s) { typed.textContent = s; ph.style.display = s ? 'none' : ''; };
-    var tokens = function (on) {
-      toks.innerHTML = on ? '<span class="chip acc">Today</span><span class="chip">15 min</span>' : '';
-      toks.classList.toggle('on', on);
-    };
-    var reset = function () {
-      root.classList.remove('open', 'typing', 'added');
-      setText(''); tokens(false); step(0);
-      root.querySelectorAll('.key').forEach(function (k) { k.classList.remove('down'); });
-      root.querySelectorAll('.grp').forEach(function (g) { g.classList.remove('show'); });
-    };
-    if (reduce) {
-      root.classList.add('open', 'typing'); setText(text); tokens(true);
-      return;
-    }
-    var timers = [], running = false;
-    var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
-    var run = function () {
-      reset();
-      at(400, function () { step(1); grp('a').classList.add('show'); });
-      at(900, function () { key('ctrl').classList.add('down'); });
-      at(1150, function () { key('shift').classList.add('down'); });
-      at(1400, function () { key('space').classList.add('down'); root.classList.add('open'); });
-      at(1750, function () { ['ctrl', 'shift', 'space'].forEach(function (k) { key(k).classList.remove('down'); }); });
-      at(2150, function () { grp('a').classList.remove('show'); step(2); root.classList.add('typing'); });
-      for (var i = 1; i <= text.length; i++) (function (i) { at(2250 + i * 72, function () { setText(text.slice(0, i)); }); })(i);
-      at(2250 + text.length * 72 + 150, function () { tokens(true); });
-      at(4300, function () { step(3); grp('b').classList.add('show'); });
-      at(4750, function () { key('enter').classList.add('down'); root.classList.add('added'); root.classList.remove('typing'); setText(''); tokens(false); });
-      at(5050, function () { key('enter').classList.remove('down'); });
-      at(5900, function () { grp('b').classList.remove('show'); step(4); grp('c').classList.add('show'); });
-      at(6350, function () { key('esc').classList.add('down'); root.classList.remove('open'); });
-      at(6650, function () { key('esc').classList.remove('down'); });
-      at(7500, function () { grp('c').classList.remove('show'); step(0); });
-      at(8600, function () { timers = []; if (running) run(); });
-    };
-    var start = function () { if (!running) { running = true; run(); } };
-    var stop = function () { running = false; timers.forEach(clearTimeout); timers = []; reset(); };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }, { threshold: 0.15 }).observe(root.parentElement);
-    } else start();
   });
 
   // ---- Hero video: plays only while it is on screen; with reduced motion it

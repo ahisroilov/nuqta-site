@@ -8,20 +8,25 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Motif - Your focus, beautifully pinned">
   <meta property="og:description" content="A minimalist notch at the top of your Windows screen that holds the one task that matters, and gets out of your way. $9.99 once.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://motiif.one/">
+  <meta property="og:image" content="https://motiif.one/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Motif for Windows 11. Your focus, beautifully pinned. Below, the notch and the Command bar with a task being typed.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
-<header class="nav">
+<header class="nav scrolls">
   <div class="wide">
     <a class="brand" href="./"><img src="icon.svg" alt="" width="24" height="24"> Motif</a>
     <nav class="nav-links" aria-label="Main">
-      <a class="hide-sm" href="#notch">Overview</a>
-      <a class="hide-sm" href="#hub">Features</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="features.html">Features</a>
       <a class="hide-sm" href="guide.html">Guide</a>
       <a class="hide-sm" href="changelog.html">Changelog</a>
       <a href="#pricing">Pricing</a>
@@ -37,12 +42,14 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow">Motif for Windows 11</p>
-    <h1 class="h-hero grad">Your focus,<br>beautifully pinned.</h1>
+    <h1 class="h-hero">Your focus,<br>beautifully pinned.</h1>
     <p class="lead center" style="max-width:30em;margin-left:auto;margin-right:auto">A minimalist notch at the top of your screen that holds the one task that matters, and gets out of your way. Capture tasks from any app with one shortcut, timebox your work, and track your focus locally.</p>
     <div class="ctas">
-      <a class="btn ghost" href="#notch">See how it works</a>
+      <a class="btn" href="https://buy.polar.sh/polar_cl_n5zw4waBRvlHAFTUboq6AXlqnlReFxfe9YLOI2bd5Yn">Buy for $9.99</a>
+      <a class="btn ghost" href="#how">See how it works</a>
     </div>
-    <p class="meaning">$9.99 one-time purchase. No subscription, no account, no notifications.</p>
+    <p class="only-sm">Motif runs on Windows 11 PCs.</p>
+    <p class="meaning">One-time purchase. No subscription, no account, no notifications.</p>
   </div>
 
   <div class="scene reveal">
@@ -55,174 +62,75 @@
   </div>
 </section>
 
-<!-- ============================================================ NOTCH -->
-<section id="notch" class="dark sec">
-  <div class="wide">
-    <div class="sec-head reveal">
-      <p class="eyebrow">The Notch</p>
-      <h2 class="h-xl">Visible at a glance.<br><span class="muted">Click-through by default.</span></h2>
-      <p class="lead">A compact bar sits flush against the top edge of your monitor, displaying your active task and elapsed time. It never steals keyboard focus, never pops up unexpectedly, and passes mouse clicks directly to the window underneath.</p>
-    </div>
-    <div class="notch-row">
-      <div class="notch-cell reveal">
-        <div class="stagebar"><span class="notch live"><span class="nd"></span><span class="nt">Write the quarterly report</span><span class="ntime">38:12</span><span class="nline"><i style="width:62%"></i></span></span></div>
-        <h4>Active session</h4><p>Displays the task title, elapsed time, and a progress bar tied to your timebox.</p>
-      </div>
-      <div class="notch-cell w2 reveal">
-        <div class="stagebar"><span class="notch open"><span class="nd"></span><span class="nt">Write the quarterly report<small>Next: Draft the summary page</small></span><span class="ntime">38:12</span>
-          <span class="nb" title="Pause"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="4" y="3" width="3" height="10" rx="1.5"/><rect x="9" y="3" width="3" height="10" rx="1.5"/></svg></span>
-          <span class="nb acc" title="Done"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="nb" title="Hide"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="2.4" rx="1.2"/></svg></span>
-          <span class="nline"><i style="width:62%"></i></span></span></div>
-        <h4>Hover controls</h4><p>Hover to expand controls for pausing, completing, or hiding the notch. If the task has subtasks, the next step appears beneath the title.</p>
-      </div>
-      <div class="notch-cell reveal">
-        <div class="stagebar"><span class="notch paused"><span class="nd"></span><span class="nt">Paused · Write the report</span><span class="ntime">12:40</span><span class="nline"><i style="width:30%"></i></span></span></div>
-        <h4>Auto-pause</h4><p>Locking your PC, entering sleep mode, or stepping away for 5 minutes pauses the timer automatically.</p>
-      </div>
-      <div class="notch-cell reveal">
-        <div class="stagebar"><span class="notch over"><span class="nd"></span><span class="nt">Fix the sync bug</span><span class="ntime">+04:10</span><span class="nline"><i></i></span></span></div>
-        <h4>Timebox overrun</h4><p>If you pass your set timebox (e.g., 45 minutes), the timer turns amber. No alarms or popups.</p>
-      </div>
-      <div class="notch-cell reveal">
-        <div class="stagebar"><span class="notch"><span class="nlabel">Next</span><span class="nt">Reply to design notes</span><span class="nbtn"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 1.8v6.4L8.2 5z"/></svg></span></span></div>
-        <h4>Idle state</h4><p>When no task is active, the notch displays your next scheduled item for today.</p>
-      </div>
-      <div class="notch-cell w2 reveal">
-        <div class="stagebar"><span class="notch"><span class="nd" style="background:#5bc898;box-shadow:0 0 8px #5bc89888"></span><span class="nt">Day done · 4h 10m</span></span></div>
-        <h4>End-of-day summary</h4><p>After 18:00, if you logged focus time, the notch switches to "Day done" with your daily total. Click it to open today's summary in the Task hub. It never opens a window on its own.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ COMMAND BAR -->
-<section id="command" class="sec">
+<!-- ============================================================ HOW IT WORKS -->
+<section id="how" class="sec">
   <div class="wide split">
-    <div class="reveal">
-      <p class="eyebrow">Command Bar</p>
-      <h2 class="h-lg">Capture and start tasks<br>from any window.</h2>
-      <p class="lead">Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> to open the Command bar instantly from any app. Today's tasks are already sorted by time. Type to add a new task, or press Enter on an existing row to start.</p>
-      <ul class="facts">
-        <li><b>Inline timeboxing.</b> Add <kbd>~45m</kbd> to any task to give it a 45-minute timebox.</li>
-        <li><b>Plain-text repeats.</b> Add "every mon wed fri", "weekdays", or "every 3 days" to set a recurring schedule.</li>
-        <li><b>Quick Inbox capture.</b> Press <kbd>Tab</kbd> instead of <kbd>Enter</kbd> to send unscheduled tasks straight to your Inbox.</li>
-        <li><b>No missed keystrokes.</b> Start typing the moment you press the shortcut; Motif catches every key, even before the bar finishes opening.</li>
-      </ul>
+    <div>
+      <h2 class="h-sec">How it works</h2>
+      <ol class="steps">
+        <li><p>Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> in any app. The Command bar opens on top of what you're doing.</p></li>
+        <li><p>Type the task. Add <kbd>~45m</kbd> if you want a 45-minute timebox, then press <kbd>Ctrl</kbd> <kbd>Enter</kbd> to start it.</p></li>
+        <li><p>The task and its timer sit in the notch at the top of your screen while you work.</p></li>
+      </ol>
     </div>
     <div class="reveal">
-      <div class="fit" data-w="640" data-h="520" role="img" aria-label="The Command bar with a task being typed, chips under it for 45 minutes and a repeat on Monday, Wednesday and Friday, and today's tasks below.">
+      <div class="fit" data-w="640" data-h="520" role="img" aria-label="The Command bar with "Write launch post ~45m" typed, chips under it for Today and 45 minutes, and today's tasks below.">
         <div class="mock cbar" aria-hidden="true">
-          <div class="cb-in"><span class="adot"></span><span class="typed">Gym ~45m every mon wed fri</span><span class="caret" style="margin-left:-10px"></span></div>
-          <div class="cb-tokens on"><span class="chip">45 min</span><span class="chip acc"><span data-rep></span>Mon Wed Fri</span></div>
+          <div class="cb-in"><span class="adot"></span><span class="typed">Write launch post ~45m</span><span class="caret" style="margin-left:-10px"></span></div>
+          <div class="cb-tokens on"><span class="chip acc">Today</span><span class="chip">45 min</span></div>
           <div class="cb-line"></div>
-          <div class="cb-row"><span class="tm">09:00</span><span class="ring"></span><span class="ttl">Morning review</span><span data-rep></span><span class="chip">15m</span></div>
-          <div class="cb-row"><span class="tm">11:30</span><span class="ring"></span><span class="ttl">Review pull requests</span><span class="chip">30m</span></div>
-          <div class="cb-row sel"><span class="tm">16:30</span><span class="ring"></span><span class="ttl">Prepare the workshop slides</span><span class="meta">· 1/3 steps</span><span class="chip">45m</span></div>
+          <div class="cb-row"><span class="tm">09:00</span><span class="ring"></span><span class="ttl">Water the plants</span><span data-rep></span><span class="chip">15m</span></div>
+          <div class="cb-row"><span class="tm">11:30</span><span class="ring"></span><span class="ttl">Review two pull requests</span><span class="chip">30m</span></div>
+          <div class="cb-row sel"><span class="tm">16:30</span><span class="ring"></span><span class="ttl">Rehearse the talk</span><span class="meta">· 1/3 steps</span><span class="chip">45m</span></div>
           <div class="cb-group">Any time</div>
-          <div class="cb-row"><span class="tm"></span><span class="ring"></span><span class="ttl">Send invoice to client</span><span class="late">Thu 19</span><span class="chip">15m</span></div>
+          <div class="cb-row"><span class="tm"></span><span class="ring"></span><span class="ttl">Renew the domain</span><span class="late">Thu 19</span><span class="chip">15m</span></div>
           <div class="cb-foot"><span><b class="kbd">↵</b>Add</span><span><b class="kbd">Ctrl ↵</b>Add and start</span><span><b class="kbd">Tab</b>To Inbox</span></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="wide fs-scene reveal">
-    <div class="fit" data-w="1440" data-h="810" data-crop="780" role="img" aria-label="A Windows desktop with a soft wave wallpaper, the taskbar at the bottom and Motif's notch at the top. The keys Ctrl, Shift and Space are pressed, the Command bar appears, 'Call the bank ~15m' is typed with chips for Today and 15 minutes, Enter adds it to today's list, and Esc closes the bar.">
-      <div class="mock fs" aria-hidden="true" data-fs>
-        <img class="fs-wall" src="img/wallpaper.webp" alt="" width="2000" height="1250" decoding="async">
-        <div class="fs-tb">
-          <div class="tb-mid">
-            <span class="tb-ic"><span class="tb-start"><i></i><i></i><i></i><i></i></span></span>
-            <span class="tb-search"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Search</span>
-            <span class="tb-ic on"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 7.5a2 2 0 0 1 2-2h5l2 2.2h9a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#f4c542"/><path d="M3 10.5h20V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#fbd767"/></svg></span>
-            <span class="tb-ic on"><span class="tb-app globe"></span></span>
-            <span class="tb-ic"><span class="tb-app term">&gt;_</span></span>
-            <span class="tb-ic"><span class="tb-app notes"></span></span>
-            <span class="tb-ic"><span class="tb-app music"></span></span>
-          </div>
-          <div class="tb-tray">
-            <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 7.5 6 4l3.5 3.5" fill="none" stroke="#f3f2ef" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="tg" title="Motif"><b></b><b></b><b></b></span>
-            <svg width="17" height="17" viewBox="0 0 18 18"><path d="M2 7a10 10 0 0 1 14 0M4.5 9.6a6.4 6.4 0 0 1 9 0M7 12.2a2.8 2.8 0 0 1 4 0" fill="none" stroke="#f3f2ef" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="14.6" r="1.1" fill="#f3f2ef"/></svg>
-            <svg width="17" height="17" viewBox="0 0 18 18"><path d="M3 7h3l4-3v10l-4-3H3z" fill="#f3f2ef"/><path d="M12.5 6.5a3.5 3.5 0 0 1 0 5M14.5 4.5a6.5 6.5 0 0 1 0 9" fill="none" stroke="#f3f2ef" stroke-width="1.4" stroke-linecap="round"/></svg>
-            <svg width="20" height="17" viewBox="0 0 22 18"><rect x="1.5" y="4.5" width="16" height="9" rx="2.2" fill="none" stroke="#f3f2ef" stroke-width="1.4"/><rect x="3.5" y="6.5" width="10" height="5" rx="1" fill="#f3f2ef"/><rect x="18.5" y="7.5" width="1.6" height="3" rx=".8" fill="#f3f2ef"/></svg>
-            <span class="tb-clock">15:10<br>20.11.2026</span>
-          </div>
-        </div>
-        <div class="notch live"><span class="nd"></span><span class="nt">Fix the sync bug</span><span class="ntime" data-timer="18:40">18:40</span><span class="nline"><i style="width:37%"></i></span></div>
-        <div class="cbar fs-bar">
-          <div class="cb-in"><span class="adot"></span><span class="ph">Add to the queue, or pick what is next</span><span class="typed fs-typed"></span><span class="caret"></span></div>
-          <div class="cb-tokens fs-tokens"></div>
-          <div class="cb-line"></div>
-          <div class="cb-now"><span class="dot"></span>Fix the sync bug<span class="done">Done</span></div>
-          <div class="cb-row sel"><span class="tm">16:30</span><span class="ring"></span><span class="ttl">Prepare the workshop slides</span><span class="meta">· 1/3 steps</span><span class="chip">45m</span></div>
-          <div class="cb-row"><span class="tm">17:00</span><span class="ring"></span><span class="ttl">Reply to design notes</span><span class="chip">15m</span></div>
-          <div class="cb-group">Any time</div>
-          <div class="cb-row"><span class="tm"></span><span class="ring"></span><span class="ttl">Send invoice to client</span><span class="late">Thu 19</span><span class="chip">15m</span></div>
-          <div class="cb-row fs-new"><span class="tm"></span><span class="ring"></span><span class="ttl">Call the bank</span><span class="chip">15m</span></div>
-          <div class="cb-foot foot-idle"><span><b class="kbd">↑↓</b>Select</span><span><b class="kbd">↵</b>Start</span><span><b class="kbd">Ctrl ↵</b>Add and start</span><span><b class="kbd">Ctrl D</b>Done</span></div>
-          <div class="cb-foot foot-type"><span><b class="kbd">↵</b>Add</span><span><b class="kbd">Ctrl ↵</b>Add and start</span><span><b class="kbd">Tab</b>To Inbox</span></div>
-        </div>
-        <div class="fs-keys">
-          <div class="grp" data-g="a"><span class="key" data-k="ctrl">Ctrl</span><span class="plus">+</span><span class="key" data-k="shift">Shift</span><span class="plus">+</span><span class="key wide" data-k="space">Space</span></div>
-          <div class="grp" data-g="b"><span class="key wide" data-k="enter">Enter ↵</span></div>
-          <div class="grp" data-g="c"><span class="key" data-k="esc">Esc</span></div>
-        </div>
-      </div>
-    </div>
-    <ol class="fs-steps">
-      <li data-s="1"><b>1</b>Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> from any app</li>
-      <li data-s="2"><b>2</b>Type your task (add <kbd>~15m</kbd> to set a timebox)</li>
-      <li data-s="3"><b>3</b><kbd>↵</kbd> adds it to today's list</li>
-      <li data-s="4"><b>4</b><kbd>Esc</kbd> returns to your work</li>
-    </ol>
-  </div>
 </section>
 
-<!-- ============================================================ ONE TASK -->
-<section class="dark sec">
-  <div class="wide split flip">
-    <div class="reveal">
-      <p class="eyebrow">Strict Single-Tasking</p>
-      <h2 class="h-lg">One task at a time.<br><span class="muted">No parallel timers.</span></h2>
-      <p class="lead">Starting a new task while another is active prompts you to wrap up the current one first, so nothing gets left half-finished.</p>
-      <ul class="facts">
-        <li><b>Three clear states.</b> Mark it <b>Done</b>, send it back to your list for later, or drop it if it's no longer needed.</li>
-        <li>Honest history. Dropped tasks stay on your calendar with a strikethrough instead of vanishing, giving you an accurate record of your day.</li>
-        <li><b>One-key switch.</b> Press <kbd>D</kbd>, <kbd>L</kbd>, or <kbd>X</kbd> to choose, or <kbd>Esc</kbd> to keep working on your current task.</li>
-      </ul>
+<!-- ============================================================ NOTCH -->
+<section id="notch" class="dark sec">
+  <div class="wide">
+    <div class="sec-head">
+      <h2 class="h-sec">Your current task stays at the top of the screen</h2>
+      <p class="lead">A compact bar sits flush against the top edge of your monitor, displaying your active task and elapsed time. It never takes keyboard focus, never pops up on its own, and clicks around it go straight to the window underneath.</p>
     </div>
-    <div class="reveal">
-      <div class="fit" data-w="640" data-h="500" role="img" aria-label="The switch prompt: Switch tasks? Now: Write the quarterly report, 23 minutes in focus. Next: Reply to design notes. The current task is: Done, Not finished yet, or No longer needed.">
-        <div class="mock cbar" aria-hidden="true" style="padding:0">
-          <div class="sw">
-            <h4>Switch tasks?</h4>
-            <div class="sw-cards">
-              <div class="sw-card"><span class="pring"></span><div><small>Now · 23m in focus</small><b>Write the quarterly report</b></div></div>
-              <span class="sw-arrow">→</span>
-              <div class="sw-card"><span class="pplay"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1v8l7-4z"/></svg></span><div><small>Next</small><b>Reply to design notes</b></div></div>
-            </div>
-            <p>The current task is…</p>
-            <div class="sw-opt sel"><span class="k">D</span><div><b>Done</b><small>Mark it finished</small></div></div>
-            <div class="sw-opt"><span class="k">L</span><div><b>Not finished yet</b><small>Back to your list, continue later</small></div></div>
-            <div class="sw-opt"><span class="k">X</span><div><b>No longer needed</b><small>Drop it from your list</small></div></div>
-            <div class="sw-keep"><span>Keep working on it</span><b class="kbd">Esc</b></div>
-          </div>
-        </div>
+    <div class="notch-row">
+      <div class="notch-cell">
+        <div class="stagebar"><span class="notch live"><span class="nd"></span><span class="nt">Rewrite the install guide</span><span class="ntime">38:12</span><span class="nline"><i style="width:62%"></i></span></span></div>
+        <h3>Active session</h3><p>Displays the task title, elapsed time, and a progress bar tied to your timebox.</p>
+      </div>
+      <div class="notch-cell">
+        <div class="stagebar"><span class="notch open"><span class="nd"></span><span class="nt">Edit the blog post<small>Next: Cut the intro in half</small></span><span class="ntime">38:12</span>
+          <span class="nb" title="Pause"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="4" y="3" width="3" height="10" rx="1.5"/><rect x="9" y="3" width="3" height="10" rx="1.5"/></svg></span>
+          <span class="nb acc" title="Done"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="nb" title="Hide"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="2.4" rx="1.2"/></svg></span>
+          <span class="nline"><i style="width:62%"></i></span></span></div>
+        <h3>Hover controls</h3><p>Hover to expand controls for pausing, completing, or hiding the notch. If the task has subtasks, the next step appears beneath the title.</p>
+      </div>
+      <div class="notch-cell">
+        <div class="stagebar"><span class="notch paused"><span class="nd"></span><span class="nt">Paused · Translate the FAQ</span><span class="ntime">12:40</span><span class="nline"><i style="width:30%"></i></span></span></div>
+        <h3>Auto-pause</h3><p>Locking your PC, entering sleep mode, or stepping away for 5 minutes pauses the timer automatically.</p>
+      </div>
+      <div class="notch-cell">
+        <div class="stagebar"><span class="notch over"><span class="nd"></span><span class="nt">Fix the sync bug</span><span class="ntime">+04:10</span><span class="nline"><i></i></span></span></div>
+        <h3>Timebox overrun</h3><p>If you pass your set timebox (e.g., 45 minutes), the timer turns amber. No alarms or popups.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================ HUB -->
+<!-- ============================================================ ONE TASK + TASK HUB -->
 <section id="hub" class="sec">
   <div class="wide">
-    <div class="hub-intro reveal">
+    <div class="hub-intro">
       <div>
-        <p class="eyebrow">Task Hub</p>
-        <h2>Inbox, calendar, and <span class="muted">session history in one view.</span></h2>
+        <h2 class="h-sec">One task in focus, the rest waiting in the Task hub</h2>
       </div>
-      <p class="lead">Keep unscheduled tasks in the Inbox and drag them onto a Day, Week, or Month calendar (snapping to 15-minute increments). Completed focus sessions stay logged on the timeline.</p>
+      <p class="lead">If you start another task, Motif first asks what happens to the current one: done, back on the list, or dropped. Everything else waits in the Task hub, where you drag tasks onto a day, and finished sessions stay on the calendar.</p>
     </div>
     <div class="hub-preview reveal" role="img" aria-label="A week in the Task Hub showing completed focus sessions, planned tasks, and the current session.">
       <div class="mock win hub" aria-hidden="true">
@@ -235,16 +143,16 @@
         </aside>
         <div class="hub-main">
           <div class="hub-top"><h5>Tasks</h5><span class="circ">‹</span><span class="circ">›</span><span class="hub-date">Nov 16 - 22, 2026</span><div class="seg"><span>Day</span><span class="on">Week</span><span>Month</span></div><div class="caps"><span>–</span><span>✕</span></div></div>
-          <div class="hub-sum">15 done · 12h 11m focus this week</div>
+          <div class="hub-sum">15 done · 12h 21m focus this week</div>
           <div class="hub-body">
             <div class="card inbox">
               <h6>Inbox <span>4</span></h6>
               <div class="ib-add"><i>+</i>Add a task</div>
               <div class="ib-grp warn">OVERDUE · 1</div>
-              <div class="ib-row"><span class="ring"></span><div>Send invoice to client<small><b>Yesterday</b> · ~15m</small></div></div>
+              <div class="ib-row"><span class="ring"></span><div>Renew the domain<small><b>Yesterday</b> · ~15m</small></div></div>
               <div class="ib-grp" style="margin-top:14px">NO DAY · 3</div>
               <div class="ib-row"><span class="ring"></span><div>Book flights</div></div>
-              <div class="ib-row"><span class="ring"></span><div>Read the Rust async book<small>~45m</small></div></div>
+              <div class="ib-row"><span class="ring"></span><div>Pick a birthday present<small>~45m</small></div></div>
               <div class="ib-row"><span class="ring"></span><div>Renew passport<small>1/2 steps</small></div></div>
             </div>
             <div class="card cal" data-week></div>
@@ -253,242 +161,27 @@
       </div>
     </div>
 
-    <figure class="hub-agenda reveal">
+    <figure class="hub-agenda">
       <figcaption><strong>Friday, Nov 20</strong><span>1h 01m focus today</span></figcaption>
       <ul class="hub-examples" role="list">
         <li><time>14:48</time><div>Write the quarterly report<small class="hub-active">In focus</small></div></li>
-        <li><time>16:30</time><div>Prepare the slides<small>45 min timebox</small></div></li>
+        <li><time>16:30</time><div>Rehearse the talk<small>45 min timebox</small></div></li>
         <li><time>17:30</time><div>Call the bank</div></li>
         <li><time>18:30</time><div>Gym<small>Repeats Mon, Wed, Fri</small></div></li>
       </ul>
     </figure>
-
-    <div class="hub-features">
-      <div class="hub-feature reveal">
-        <div class="hub-feature-copy">
-          <h3>Month overview</h3>
-          <p>See daily focus totals alongside color-coded chips for completed, dropped, planned, active, and recurring tasks.</p>
-        </div>
-        <div class="mock month" role="img" aria-label="November 2026 in the Task Hub, with color-coded tasks and focus time by day.">
-          <div class="month-head"><b>November 2026</b><span>50 done · 43h 51m focus</span></div>
-          <div class="m-grid" data-month></div>
-        </div>
-      </div>
-      <div class="hub-feature hub-feature-reversed reveal">
-        <div class="hub-feature-copy">
-          <h3>Task details panel</h3>
-          <p>Click any task to edit its schedule, timebox, subtasks, notes (with clickable links), and past focus sessions.</p>
-        </div>
-        <div class="mock task-example" role="img" aria-label="Task details for Prepare the workshop slides, with a 45-minute timebox, 32 minutes logged, three steps, and notes.">
-          <div class="p-head"><span class="dc"></span><b>Prepare the workshop slides</b><span>•••</span></div>
-          <div class="p-chips"><span class="chip">Today</span><span class="chip">16:30</span><span class="chip">~45m</span></div>
-          <div class="p-story">
-            <div class="lbl">FOCUS <span>32m of 45m</span></div>
-            <div class="bar8"><i style="width:71%"></i></div>
-            <div class="ses"><span>Today · 09:30</span><span class="sb" style="width:100%"></span><span>20m</span><span class="sc"><i></i><i></i><i></i><i></i><i class="o"></i></span></div>
-            <div class="ses"><span>Wed 18 · 14:00</span><span class="sb" style="width:60%"></span><span>12m</span><span class="sc"><i></i><i></i><i></i><i></i><i></i></span></div>
-          </div>
-          <div class="p-steps">
-            <div class="lbl">STEPS <span>1 of 3</span></div>
-            <div class="step done"><span class="ck"></span><span>Outline</span></div>
-            <div class="step next"><span class="ck"></span><span>Draft the slides</span><em>NEXT</em></div>
-            <div class="step"><span class="ck"></span><span>Rehearse once</span></div>
-          </div>
-          <div class="p-notes">Keep it to 10 slides. Open with a live demo, end with questions. Outline: <a>docs.example.com/workshop</a></div>
-          <div class="p-start">Start focus <span>Ctrl ↵</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hub-workflows reveal">
-      <div>
-        <h3>Clean recurring tasks</h3>
-        <p>Set repeats for daily, weekdays, specific days, monthly, or every N days. Only the current task sits on your list; the next one appears after you finish or skip it.</p>
-        <div class="hub-repeat" role="img" aria-label="Example weekly repeat on Monday, Wednesday, and Friday.">
-          <span class="on">Mo</span><span>Tu</span><span class="on">We</span><span>Th</span><span class="on">Fr</span><span>Sa</span><span>Su</span>
-        </div>
-      </div>
-      <div>
-        <h3>Persistent overdue items</h3>
-        <p>Unfinished tasks from past days stay pinned under Overdue in your Inbox and Command bar until you complete, reschedule, or drop them.</p>
-        <ul class="hub-examples hub-overdue" role="list">
-          <li><span class="ring" aria-hidden="true"></span><div>Send invoice to client<small><b>Yesterday</b> · ~15m</small></div></li>
-          <li><span class="ring" aria-hidden="true"></span><div>Call the dentist<small><b>Mon 16</b></small></div></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Searchable Timeline</h3>
-        <p>Press <kbd>L</kbd> in the Task hub to view a filterable list of all open tasks grouped by date or status, with inline quick actions.</p>
-        <ul class="hub-examples" role="list">
-          <li><time>16:30</time><div>Prepare the workshop slides<small>Next: Draft the slides</small></div></li>
-          <li><time>18:30</time><div>Gym<small>Mon, Wed, Fri</small></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ FOCUS SCORE -->
-<section class="sec tight" style="background:var(--bg-2)">
-  <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:0">
-      <p class="eyebrow">Focus Score</p>
-      <h2 class="h-lg">Automatic 1 to 5 scoring.<br><span class="muted">Four transparent rules.</span></h2>
-      <p class="lead">Every session of 5 minutes or more gets scored automatically when it ends. No forms to fill out, no AI. Just four clear rules:</p>
-    </div>
-    <div class="rules reveal">
-      <div><b>5</b><span>Every session starts at 5.</span></div>
-      <div><b>−1</b><span>More than 10% of the session was spent paused.</span></div>
-      <div><b>−1 each</b><span>Each time you attempted to switch tasks mid-session (capped at −2).</span></div>
-      <div><b>−1</b><span>Leaving a task 20% early to start something else, or running more than 25% over your timebox. Finishing a task early is never penalized.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ FOCUS MAP -->
-<section class="dark sec">
-  <div class="wide split">
-    <div class="reveal">
-      <p class="eyebrow">Focus Map</p>
-      <h2 class="h-lg">Identify your most<br>productive hours.</h2>
-      <p class="lead">An 8-week heatmap plotting your average focus scores by weekday and hour. After 14 days of logged sessions, Motif highlights your highest-scoring two-hour window so you can schedule demanding work accordingly.</p>
-      <ul class="facts">
-        <li>Covers 07:00 to 22:00, Monday through Sunday.</li>
-        <li>Each cell shows the average score of sessions started in that hour.</li>
-        <li>If there isn't enough data yet, it tells you exactly how many days remain.</li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <div class="fit" data-w="640" data-h="430" role="img" aria-label="The focus map: a weekday by hour grid in shades of indigo, darkest on Tuesday to Thursday between 10:00 and 12:00, with the insight 'Your deepest focus: Tue - Thu, 10:00 - 12:00'.">
-        <div class="mock card fmap" aria-hidden="true">
-          <div class="insight"><small>YOUR DEEPEST FOCUS</small><b>Tue - Thu, 10:00 - 12:00</b><span>Average automatic focus score of your sessions over the last 8 weeks.</span></div>
-          <div class="heat" data-heat></div>
-          <div class="legend">Low <i style="background:var(--heat-1)"></i><i style="background:var(--heat-2)"></i><i style="background:var(--heat-3)"></i><i style="background:var(--heat-4)"></i><i style="background:var(--heat-5)"></i> High</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ BREAKS -->
-<section class="sec">
-  <div class="wide split flip">
-    <div class="reveal">
-      <p class="eyebrow">Breaks</p>
-      <h2 class="h-lg">Structured breaks<br>you control.</h2>
-      <p class="lead">When a session finishes (50 minutes by default), a break window prompts you to rest your eyes and breathe. Motif never auto-starts the next session. You decide when to begin.</p>
-      <ul class="facts">
-        <li>Flexible intervals: configure sessions from 15 to 120 minutes, and breaks from 3 to 30 minutes.</li>
-        <li>Keyboard controls: press <kbd>Enter</kbd> to start the next session, or <kbd>+</kbd> to extend your break by 5 minutes.</li>
-        <li>Optional mood log: record a one-key mood check-in for your own reference; it never affects your focus score.</li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <div class="fit c" data-w="560" data-h="440" role="img" aria-label="The Break window: Break, 7:42 left, a softly glowing circle, 'Rest your eyes', and the buttons +5 minutes and Start next session.">
-        <div class="mock brk" aria-hidden="true">
-          <div class="brk-head"><span class="adot"></span><span>Break</span><span>7:42 left</span></div>
-          <div class="breath"><span></span></div>
-          <h5>Rest your eyes</h5>
-          <p>Look at something far away for 20 seconds. Breathe with the circle.</p>
-          <div class="btns"><span>+5 minutes</span><span class="p">Start next session</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ STREAK -->
-<section class="dark sec">
-  <div class="wide">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Consistency</p>
-      <h2 class="h-xl">Streaks built for<br><span class="grad-accent">real schedules.</span></h2>
-      <p class="lead">Complete one focus session a day to keep your streak going, with no reminder nags or penalties for taking days off.</p>
-    </div>
-    <div class="reveal" style="max-width:760px;margin:0 auto">
-      <div class="fit" data-w="640" data-h="300" role="img" aria-label="The streak card: a blue Two weeks medal, 16 day streak, Today is counted, Best 16 days, 2 rest tokens, the next medal Three weeks in 5 more days, and this week with Monday to Friday checked and Sunday as a rest day.">
-        <div class="mock card streak" aria-hidden="true">
-          <img class="med" src="img/medals/medal-14.svg" alt="">
-          <div>
-            <div class="n">16 <span>day streak</span></div>
-            <p>Today is counted. See you tomorrow.</p>
-            <div class="chips"><span class="chip">★ Best 16 days</span><span class="chip">2 rest tokens</span></div>
-          </div>
-          <div class="nextm"><div class="rg"><img src="img/medals/medal-21-locked-dark.svg" alt=""></div><small>NEXT MEDAL</small><b>Three weeks</b><span>5 more days</span></div>
-          <div class="wk">
-            <div>MON<i class="c">✓</i></div><div>TUE<i class="c">✓</i></div><div>WED<i class="c">✓</i></div><div>THU<i class="c">✓</i></div><div style="color:var(--accent-text)">FRI<i class="c">✓</i></div><div>SAT<i></i></div><div>SUN<i class="r">z</i></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="rules reveal" style="margin-top:72px">
-      <div><b>20 min</b><span>A day counts after one finished session of 10, 20, or 30 minutes (your choice).</span></div>
-      <div><b>04:00</b><span>Days roll over at 4:00 AM, so late-night work counts toward the day you started it.</span></div>
-      <div><b>Rest days</b><span>Set recurring rest days (Sunday by default) that never break your streak.</span></div>
-      <div><b>2 tokens</b><span>Earn 1 rest token for every 7 counted days (up to 2 banked). Missing a day uses one automatically.</span></div>
-    </div>
-    <div class="medal-strip reveal" style="margin-top:88px" aria-label="All 20 medals, from bronze to royal gold">
-      <div class="medal-track">
-        <figure><img src="img/medals/medal-welcome.svg" alt="Welcome medal"><figcaption>Welcome</figcaption></figure>
-        <figure><img src="img/medals/medal-5.svg" alt="5 days"><figcaption>5 days</figcaption></figure>
-        <figure><img src="img/medals/medal-7.svg" alt="7 days"><figcaption>7 days</figcaption></figure>
-        <figure><img src="img/medals/medal-10.svg" alt="10 days"><figcaption>10 days</figcaption></figure>
-        <figure><img src="img/medals/medal-14.svg" alt="14 days"><figcaption>14 days</figcaption></figure>
-        <figure><img src="img/medals/medal-21.svg" alt="21 days"><figcaption>21 days</figcaption></figure>
-        <figure><img src="img/medals/medal-30.svg" alt="30 days"><figcaption>30 days</figcaption></figure>
-        <figure><img src="img/medals/medal-45.svg" alt="45 days"><figcaption>45 days</figcaption></figure>
-        <figure><img src="img/medals/medal-60.svg" alt="60 days"><figcaption>60 days</figcaption></figure>
-        <figure><img src="img/medals/medal-75.svg" alt="75 days"><figcaption>75 days</figcaption></figure>
-        <figure><img src="img/medals/medal-90.svg" alt="90 days"><figcaption>90 days</figcaption></figure>
-        <figure><img src="img/medals/medal-100.svg" alt="100 days"><figcaption>100 days</figcaption></figure>
-        <figure><img src="img/medals/medal-120.svg" alt="120 days"><figcaption>120 days</figcaption></figure>
-        <figure><img src="img/medals/medal-150.svg" alt="150 days"><figcaption>150 days</figcaption></figure>
-        <figure><img src="img/medals/medal-180.svg" alt="180 days"><figcaption>180 days</figcaption></figure>
-        <figure><img src="img/medals/medal-240.svg" alt="240 days"><figcaption>240 days</figcaption></figure>
-        <figure><img src="img/medals/medal-365.svg" alt="365 days"><figcaption>365 days</figcaption></figure>
-        <figure><img src="img/medals/medal-500.svg" alt="500 days"><figcaption>500 days</figcaption></figure>
-        <figure><img src="img/medals/medal-730.svg" alt="730 days"><figcaption>730 days</figcaption></figure>
-        <figure><img src="img/medals/medal-1000.svg" alt="1000 days"><figcaption>1000 days</figcaption></figure>
-      </div>
-    </div>
-    <p class="center muted" style="margin-top:28px;font-size:15px">Unlock 20 interactive 3D medals spanning from your first session up to 1,000 days.</p>
-  </div>
-</section>
-
-<!-- ============================================================ CONNECTIONS -->
-<section class="sec">
-  <div class="wide split">
-    <div class="reveal">
-      <p class="eyebrow">Optional Sync</p>
-      <h2 class="h-lg">Google Drive sync,<br>on your terms.</h2>
-      <p class="lead">It is off by default and connects directly to Google. Motif has no servers of its own.</p>
-      <ul class="facts">
-        <li><b>Google Drive sync.</b> Sync your local database across devices using a hidden app folder in your own Google Drive. Motif never stores a copy of your data.</li>
-        <li><b>Multi-PC support.</b> Share one task list across multiple computers while running an independent active task on each PC.</li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <div class="fit" data-w="640" data-h="237" role="img" aria-label="Settings: Google Drive synced 2 minutes ago, and the Motif license activated on this PC.">
-        <div class="mock card set" aria-hidden="true">
-          <div class="set-sect">CONNECTORS</div>
-          <div class="set-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z"/></svg></span><div><b>Google Drive</b><small>Synced 2 min ago</small></div><span class="ob">Sync now</span></div>
-          <div class="set-sect">LICENSE</div>
-          <div class="set-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></svg></span><div><b>Motif license</b><small>Activated on this PC · key …7KQ2</small></div><span class="ob">Deactivate this PC</span></div>
-        </div>
-      </div>
-    </div>
+    <p class="more"><a href="features.html">Every feature, explained →</a></p>
   </div>
 </section>
 
 <!-- ============================================================ PRIVACY TABLE -->
 <section id="privacy" class="sec" style="background:var(--bg-2)">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Privacy</p>
-      <h2 class="h-lg">Stored on your PC.<br>Here is what goes online.</h2>
+  <div class="wide">
+    <div class="sec-head">
+      <h2 class="h-sec">Your data stays on your PC, except in these cases</h2>
       <p class="lead">Your tasks, sessions, notes, and streaks are stored locally on your PC. Data leaves your machine only in these specific cases:</p>
     </div>
-    <div class="reveal">
+    <div>
       <table class="ptable">
         <thead><tr><th>Data</th><th>When</th><th>Destination</th></tr></thead>
         <tbody>
@@ -498,75 +191,29 @@
           <tr><td>Analytics, crash reports, ads</td><td class="never">Never.</td><td>None</td></tr>
         </tbody>
       </table>
-      <p class="fine">Full details in the <a href="privacy.html">privacy policy</a>.</p>
+      <div class="copy">
+        <p>Google Drive sync is optional and off by default. If you turn it on, the copy goes to a hidden app folder in your own Google Drive, and your PCs share one task list. Motif has no servers of its own, so it never holds your data.</p>
+        <p>Full details are in the <a href="privacy.html">privacy policy</a>.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================ NUMBERS -->
-<section class="dark sec">
-  <div class="wide">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Performance</p>
-      <h2 class="h-xl">Native speed.<br><span class="muted">Minimal footprint.</span></h2>
-      <p class="lead">Built with Rust and Windows' built-in WebView2, with no bundled Chromium.</p>
-    </div>
-    <div class="stats reveal">
-      <div><b>~110<small>ms</small></b><span>Startup time to system tray.</span></div>
-      <div><b>~25<small>ms</small></b><span>Command bar open time.</span></div>
-      <div><b>~54<small>MB</small></b><span>Idle RAM usage (including WebView2).</span></div>
-      <div><b>~0<small>%</small></b><span>Idle CPU usage (the notch redraws at most once per second).</span></div>
-    </div>
-    <p class="fine center" style="margin-top:22px">Median measurements from release builds on Windows 11 (November 2026). Results vary by hardware.</p>
-  </div>
-</section>
-
-<!-- ============================================================ KEYBOARD -->
-<section class="sec">
-  <div class="wide">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Keyboard-First</p>
-      <h2 class="h-lg">Full control without touching the mouse.</h2>
-      <p class="lead">Every action in Motif has a keyboard shortcut. Here are the essentials.</p>
-    </div>
-    <div class="kgrid reveal">
-      <div class="kcard"><h4>Anywhere</h4>
-        <div class="kline"><span>Open the Command bar</span><span><b class="kbd">Ctrl</b><b class="kbd">Shift</b><b class="kbd">Space</b></span></div>
-        <div class="kline"><span>Pause or resume</span><span><b class="kbd">Ctrl</b><b class="kbd">Shift</b><b class="kbd">P</b></span></div>
-        <div class="kline"><span>Change both in Settings</span><span></span></div>
+<!-- ============================================================ WHY PAY, FOUNDER NOTE -->
+<section id="why" class="sec">
+  <div class="wide aside">
+    <h2 class="h-sec">Why a <span style="white-space:nowrap">one-time</span> $9.99</h2>
+    <div class="why-text">
+      <p>Motif has no accounts and no servers of its own, so there is nothing recurring to charge you for. You pay once and keep it. One license works on up to 3 PCs, and it works offline after you activate it.</p>
+      <p>I build and support Motif on my own, and the price pays for that work. It's $9.99 until March 1, 2027, and $14.99 after that.</p>
+      <div class="founder">
+        <img src="img/ahror.jpg" alt="Ahror, the developer of Motif, wearing headphones" width="720" height="720" loading="lazy" decoding="async">
+        <div>
+          <p>Hi, I'm Ahror, a software developer in Tashkent. I build Motif on my own: the design, the code, this website, and the replies to your emails. I wanted a tool that keeps one task in front of me and everything else out of the way.</p>
+          <p class="by">Ahror</p>
+          <p><a href="why.html">Read the full story →</a></p>
+        </div>
       </div>
-      <div class="kcard"><h4>Command bar</h4>
-        <div class="kline"><span>Add for today</span><span><b class="kbd">↵</b></span></div>
-        <div class="kline"><span>Add and start</span><span><b class="kbd">Ctrl</b><b class="kbd">↵</b></span></div>
-        <div class="kline"><span>Send to the Inbox</span><span><b class="kbd">Tab</b></span></div>
-        <div class="kline"><span>Mark the task in focus done</span><span><b class="kbd">Ctrl</b><b class="kbd">D</b></span></div>
-      </div>
-      <div class="kcard"><h4>Task hub</h4>
-        <div class="kline"><span>Day · Week · Month</span><span><b class="kbd">D</b><b class="kbd">W</b><b class="kbd">M</b></span></div>
-        <div class="kline"><span>Today · Timeline</span><span><b class="kbd">T</b><b class="kbd">L</b></span></div>
-        <div class="kline"><span>New task in the Inbox</span><span><b class="kbd">N</b></span></div>
-        <div class="kline"><span>Move a task a day · 15 min</span><span><b class="kbd">Alt</b><b class="kbd">←→</b><b class="kbd">↑↓</b></span></div>
-      </div>
-    </div>
-    <p class="center" style="margin-top:28px"><a href="guide.html#keys">See every shortcut in the guide ›</a></p>
-  </div>
-</section>
-
-<!-- ============================================================ WHAT IT DOESN'T DO -->
-<section class="sec tight">
-  <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:40px">
-      <p class="eyebrow">Scope</p>
-      <h2 class="h-lg">What Motif intentionally leaves out.</h2>
-      <p class="lead">Built to stay focused and lightweight. If a feature adds noise, it is left out by design.</p>
-    </div>
-    <div class="nots reveal">
-      <div><b>No notifications</b><span>No badges, sounds, or reminder popups.</span></div>
-      <div><b>No accounts</b><span>No sign-ups and no Motif-hosted servers.</span></div>
-      <div><b>No subscriptions</b><span>One-time purchase.</span></div>
-      <div><b>No AI</b><span>Scores and heatmaps use simple math you can check yourself.</span></div>
-      <div><b>No team features</b><span>Built strictly for individual work.</span></div>
-      <div><b>Windows 11 only (for now)</b><span>A macOS version is planned, with no release date yet.</span></div>
     </div>
   </div>
 </section>
@@ -582,8 +229,8 @@
       </div>
     </div>
     <div class="price">
-      <h2>One-time purchase. Yours to keep.</h2>
-      <p class="price-discount">Launch price · until March 1</p>
+      <h2>Buy it once and keep it</h2>
+      <p class="price-discount">Launch price · until March 1, 2027</p>
       <div class="price-amounts">
         <span class="price-original" aria-hidden="true"></span>
         <strong class="price-current"><span class="sr-only">Launch price </span>$9.99</strong>
@@ -591,7 +238,9 @@
       </div>
       <p class="price-terms">Then $14.99. No subscription, no account, no ads.</p>
       <a class="btn" href="https://buy.polar.sh/polar_cl_n5zw4waBRvlHAFTUboq6AXlqnlReFxfe9YLOI2bd5Yn">Get Motif</a>
+      <p class="fine">No refunds, except where the law requires one. Please check that your PC runs Windows 11 (64-bit) before you buy.</p>
       <p class="fine">Checkout handled by Polar. Installer and license key delivered via email.</p>
+      <p class="fine">Windows may show a SmartScreen warning because the installer isn't code-signed yet. Choose More info → Run anyway. No admin rights needed.</p>
       <p class="price-system">Windows 11 · 64-bit · Works offline after activation</p>
       <ul class="price-benefits" role="list">
         <li>All features included</li>
@@ -604,21 +253,21 @@
 
 <!-- ============================================================ FAQ -->
 <section id="faq" class="sec">
-  <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:40px"><h2 class="h-lg">Questions.</h2></div>
+  <div class="wide aside">
+    <div class="sec-head"><h2 class="h-sec">Questions you might have</h2></div>
     <div class="faq">
-      <details><summary>What does the Motif icon represent?</summary><p>The bright dot in the middle represents the one task in focus.</p></details>
+      <details><summary>Is it a subscription?</summary><p>No. You pay once and keep it: $9.99 until March 1, 2027, then $14.99.</p></details>
+      <details><summary>Will Windows warn me when I install it?</summary><p>It may. Until the installer is code-signed, Windows SmartScreen can show "Windows protected your PC" for a new app. Choose "More info", then "Run anyway". The installer installs for your account only and never asks for admin rights.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes. It needs the internet once, to activate your key. After that it checks the key about once a month when you happen to be online - being offline never locks it.</p></details>
+      <details><summary>Where is my data stored?</summary><p>In a local database in your Windows user folder. With sync on, a copy also goes to a hidden app folder in your own Google Drive. <a href="privacy.html">Privacy policy</a></p></details>
       <details><summary>Which computers does Motif run on?</summary><p>Windows 11, 64-bit. Windows 10 should work too, but it has not been tested yet, so it is not promised.</p></details>
       <details><summary>Is there a Mac version?</summary><p>Not yet. A Mac version is planned, without a date. The <a href="changelog.html">changelog</a> shows what is next.</p></details>
-      <details><summary>Is it a subscription?</summary><p>No. You pay once and keep it: $9.99 until March 1, 2027, then $14.99.</p></details>
       <details><summary>How does the license key work?</summary><p>After you buy, Polar emails you the installer and a license key. Motif asks for the key the first time it starts. One key works on up to 3 PCs; to move it, choose Settings → License → Deactivate this PC on the old one.</p></details>
-      <details><summary>Does it work offline?</summary><p>Yes. It needs the internet once, to activate your key. After that it checks the key about once a month when you happen to be online - being offline never locks it.</p></details>
       <details><summary>Do I need an account?</summary><p>No. There is no Motif account. Google Drive sync is optional and uses your own Google account only if you connect it.</p></details>
       <details><summary>Will it send me notifications?</summary><p>Never. The only window that appears by itself is the Break window, when a focus session you started ends.</p></details>
       <details><summary>Does it use AI?</summary><p>No. The focus score follows four plain rules, and the focus map is an average of your scores. Nothing you write is sent anywhere to be analysed.</p></details>
       <details><summary>Can I import tasks from another app?</summary><p>No, there is no import.</p></details>
-      <details><summary>Will Windows warn me when I install it?</summary><p>It may. Until the installer is code-signed, Windows SmartScreen can show "Windows protected your PC" for a new app. Choose "More info", then "Run anyway". The installer installs for your account only and never asks for admin rights.</p></details>
-      <details><summary>Where is my data stored?</summary><p>In a local database in your Windows user folder. With sync on, a copy also goes to a hidden app folder in your own Google Drive. <a href="privacy.html">Privacy policy</a></p></details>
+      <details><summary>What does the Motif icon represent?</summary><p>The bright dot in the middle represents the one task in focus.</p></details>
     </div>
   </div>
 </section>
@@ -627,7 +276,7 @@
 <section class="dark final">
   <div class="wrap">
     <img class="icon" src="icon.svg" alt="" width="96" height="96">
-    <h2 class="h-xl grad">Pick one task.<br>Finish it.</h2>
+    <h2 class="h-final">Pick one task and finish it</h2>
     <div class="ctas">
       <a class="btn" href="https://buy.polar.sh/polar_cl_n5zw4waBRvlHAFTUboq6AXlqnlReFxfe9YLOI2bd5Yn">Buy Motif - $9.99</a>
       <a class="btn ghost" href="guide.html">Read the guide</a>
@@ -641,15 +290,16 @@
   <div class="wide">
     <div>
       <a class="brand" href="./" style="margin:0"><img src="icon.svg" alt="" width="22" height="22"> Motif</a>
-      <p>A lightweight single-tasking app for Windows, built by an independent developer.</p>
+      <p>A lightweight single-tasking app for Windows. Made by Ahror in Tashkent.</p>
+      <p><a class="foot-story" href="why.html">The story →</a></p>
       <p>© <span id="year">2026</span> Motif</p>
     </div>
-    <div><h6>Product</h6><a href="#notch">Overview</a><a href="#hub">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-    <div><h6>Learn</h6><a href="why.html">The story</a><a href="guide.html">Guide</a><a href="guide.html#keys">Shortcuts</a><a href="changelog.html">Changelog</a></div>
-    <div><h6>Legal</h6><a href="privacy.html">Privacy policy</a><a href="mailto:ah.isroilov@gmail.com">Contact</a></div>
+    <div><p class="foot-h">Product</p><a href="#how">How it works</a><a href="features.html">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div><p class="foot-h">Learn</p><a href="why.html">The story</a><a href="guide.html">Guide</a><a href="guide.html#keys">Shortcuts</a><a href="changelog.html">Changelog</a></div>
+    <div><p class="foot-h">Legal</p><a href="privacy.html">Privacy policy</a><a href="mailto:ah.isroilov@gmail.com">Contact</a></div>
   </div>
 </footer>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
