@@ -15,14 +15,10 @@
   <meta property="og:image:alt" content="Motif for Windows 11. Your focus, beautifully pinned. Below, the notch and the Command bar with a task being typed.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <style>
-    @font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('fonts/newsreader-latin.woff2') format('woff2'); }
-    @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/caveat-latin.woff2') format('woff2'); }
 
-    .story { --serif: 'Newsreader', Georgia, 'Times New Roman', serif; --hand: 'Caveat', 'Segoe Print', cursive; --warm: #e0a458; }
+    .story { --serif: var(--font); --hand: var(--font); --warm: #e0a458; }
     .story-hero { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; padding: 88px 0 24px; }
     .story-hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.02em; margin: 0; }
     .story-hero .lead { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 24px); }
@@ -69,13 +65,13 @@
 <body class="story">
 <header class="nav">
   <div class="wide">
-    <a class="brand" href="./"><img src="icon.svg" alt="" width="24" height="24"> Motif</a>
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="22" height="22"> Motif</a>
     <nav class="nav-links" aria-label="Main">
       <a class="hide-sm" href="./#how">How it works</a>
-      <a class="hide-sm" href="features.html">Features</a>
-      <a class="hide-sm" href="guide.html">Guide</a>
+      <a href="features.html">Features</a>
+      <a href="guide.html">Guide</a>
       <a class="hide-sm" href="changelog.html">Changelog</a>
-      <a class="nav-buy" href="https://buy.polar.sh/polar_cl_n5zw4waBRvlHAFTUboq6AXlqnlReFxfe9YLOI2bd5Yn">Get Motif</a>
+      <a class="nav-buy" href="https://buy.polar.sh/polar_cl_n5zw4waBRvlHAFTUboq6AXlqnlReFxfe9YLOI2bd5Yn" aria-label="Buy Motif">Buy</a>
     </nav>
   </div>
 </header>
@@ -154,9 +150,9 @@
 </main>
 
 <footer class="foot">
-  <div class="wide">
+  <div class="wide foot-cols">
     <div>
-      <a class="brand" href="./" style="margin:0"><img src="icon.svg" alt="" width="22" height="22"> Motif</a>
+      <p class="foot-brand"><img src="icon.svg" alt="" width="20" height="20"> Motif</p>
       <p>A calm focus app for Windows. Made by Ahror in Tashkent.</p>
       <p>© <span id="year">2026</span> Motif</p>
     </div>

@@ -8,7 +8,7 @@ const OUT = 'dist';
 const ROOT_FILE = /\.(html|css|js|svg)$/;
 const EXTRA = ['_headers', '_routes.json'];
 // updates/: latest.json + installer for the app's updater (npm run release in the app repo).
-const DIRS = ['fonts', 'img', 'updates'];
+const DIRS = ['img', 'updates'];
 
 rmSync(OUT, { recursive: true, force: true });
 const files = readdirSync('.').filter(
