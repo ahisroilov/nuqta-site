@@ -37,25 +37,55 @@
 
 <!-- ============================================================ HERO -->
 <section class="hero">
+  <!-- A working notch: the page is the desktop it hangs from (app.js). -->
+  <div class="ln" data-live role="group" aria-label="Motif's notch, live">
+    <div class="ln-i">
+      <div class="ln-rest" aria-hidden="true"><span class="nd"></span><span class="ln-lead"></span><span class="nt">Read about Motif</span><span class="ntime">00:00</span><i class="ln-line"></i></div>
+      <div class="ln-full">
+        <span class="nd"></span><span class="nt">Read about Motif</span><span class="ntime">00:00</span>
+        <button type="button" data-do="pause" aria-label="Pause"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1.5"/><rect x="9" y="3" width="3" height="10" rx="1.5"/></svg></button>
+        <button type="button" class="acc" data-do="done" aria-label="Mark done"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" data-do="hide" aria-label="Hide the notch"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="7" width="10" height="2.4" rx="1.2"/></svg></button>
+        <i class="ln-line"></i>
+      </div>
+    </div>
+  </div>
+  <p class="ln-hint"><span data-hint>That bar at the top is Motif.<span class="hide-sm"> Point at it.</span></span><button type="button" data-do="show" hidden>Bring the notch back</button></p>
+  <p class="sr-only" aria-live="polite" data-say></p>
+
   <div class="wrap">
-    <p class="label">Motif for Windows 11</p>
+    <p class="hero-brand"><img src="icon.svg" alt="" width="40" height="40"> Motif</p>
     <h1 class="h-hero">Your focus,<br>beautifully pinned.</h1>
-    <p class="lead center" style="max-width:30em;margin-left:auto;margin-right:auto">A minimalist notch at the top of your screen that holds the one task that matters, and gets out of your way. Capture tasks from any app with one shortcut, timebox your work, and track your focus locally.</p>
+    <p class="lead">A minimalist notch at the top of your screen that holds the one task that matters, and gets out of your way. Capture tasks from any app with one shortcut, timebox your work, and track your focus locally.</p>
     <div class="ctas">
       <a class="btn" href="https://buy.polar.sh/polar_cl_n5zw4waBRvlHAFTUboq6AXlqnlReFxfe9YLOI2bd5Yn">Buy for $9.99</a>
-      <a class="arrow" href="#how">See how it works</a>
+      <a class="arrow" href="#how">See it work ›</a>
     </div>
-    <p class="only-sm">Motif runs on Windows 11 PCs.</p>
-    <p class="meaning">One-time purchase. No subscription, no account, no notifications.</p>
+    <p class="fine">Pay once. One license for 3 PCs. Windows 11.</p>
   </div>
 
-  <div class="scene reveal">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" width="1600" height="900" poster="img/motif-notch.webp" data-loop data-still="img/motif-notch-still.webp"
-      aria-label="A Windows desktop with Motif's notch at the top. The pointer hovers the notch, it opens, and the + button brings up the Command bar. 'Reply to beta users ~25m' is typed, Ctrl and Enter start it, and the view moves in on the notch, which now shows the new task with its timer running.">
-      <source src="img/motif-notch.webm" type="video/webm">
-      <source src="img/motif-notch.mp4" type="video/mp4">
-      <img src="img/motif-notch.webp" width="1600" height="900" alt="Motif's notch: a new task is typed and starts in the notch">
-    </video>
+  <div class="wide shot">
+    <div class="monitor">
+      <div class="fit screen" data-w="860" data-sm="664" data-h="520" data-max="1.4" role="img" aria-label="A monitor showing Motif on Windows. The notch at the top of the screen shows the task Write the quarterly report with its timer. Below it the Command bar is open: Call the bank ~15m is being typed, with chips for Today and 15 minutes, above today's tasks.">
+        <div class="mock scene typing" aria-hidden="true" data-shot>
+          <img class="scene-wall" src="img/wallpaper.webp" alt="" width="2000" height="1250" decoding="async">
+          <div class="notch live"><span class="nd"></span><span class="nt">Write the quarterly report</span><span class="ntime" data-timer="18:40">18:40</span><span class="nline"><i style="width:41%"></i></span></div>
+          <div class="cbar">
+            <div class="cb-in"><span class="adot"></span><span class="ph">Add to the queue, or pick what is next</span><span class="typed">Call the bank ~15m</span><span class="caret"></span></div>
+            <div class="cb-tokens on"><span class="chip acc">Today</span><span class="chip">15 min</span></div>
+            <div class="cb-line"></div>
+            <div class="cb-now"><span class="dot"></span>Write the quarterly report<span class="done">Done</span></div>
+            <div class="cb-row sel"><span class="tm">16:30</span><span class="ring"></span><span class="ttl">Rehearse the talk</span><span class="meta">· 1/3 steps</span><span class="chip">45m</span></div>
+            <div class="cb-group">Any time</div>
+            <div class="cb-row"><span class="tm"></span><span class="ring"></span><span class="ttl">Renew the domain</span><span class="late">Thu 19</span><span class="chip">15m</span></div>
+            <div class="cb-row cb-new"><span class="tm"></span><span class="ring"></span><span class="ttl">Call the bank</span><span class="chip">15m</span></div>
+            <div class="cb-foot foot-idle"><span><b class="kbd">↑↓</b>Select</span><span><b class="kbd">↵</b>Start</span><span><b class="kbd">Ctrl ↵</b>Add and start</span><span><b class="kbd">Ctrl D</b>Done</span></div>
+            <div class="cb-foot foot-type"><span><b class="kbd">↵</b>Add</span><span><b class="kbd">Ctrl ↵</b>Add and start</span><span><b class="kbd">Tab</b>To Inbox</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stand" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -295,6 +325,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

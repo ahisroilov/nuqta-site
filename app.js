@@ -1,5 +1,5 @@
 // Motif site: scaled illustrations, scroll reveals and the small live bits
-// (the hero video). No libraries.
+// (the working notch, the product shot). No libraries.
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -13,9 +13,11 @@
       var w = +el.dataset.w || m.offsetWidth;
       var h = +el.dataset.h || m.offsetHeight;
       var max = +el.dataset.max || 1;
-      var s = Math.min(max, el.clientWidth / w);
+      // data-sm: on narrow screens only the middle of the picture is shown.
+      var view = el.clientWidth < 700 && +el.dataset.sm || w;
+      var s = Math.min(max, el.clientWidth / view);
       var centred = el.classList.contains('c');
-      m.style.transform = (centred ? 'translateX(-50%) ' : '') + 'scale(' + s + ')';
+      m.style.transform = (view < w ? 'translateX(' + (view - w) / 2 * s + 'px) ' : '') + (centred ? 'translateX(-50%) ' : '') + 'scale(' + s + ')';
       if (centred) m.style.transformOrigin = '50% 0';
       el.style.height = Math.ceil(h * s) + 'px';
     });
@@ -133,24 +135,108 @@
     if (t && !reduce) { var c = t.cloneNode(true); c.setAttribute('aria-hidden', 'true'); s.appendChild(c); }
   });
 
-  // ---- Hero video: plays only while it is on screen; with reduced motion it
-  // is a still frame (the Command bar with the task typed).
-  document.querySelectorAll('video[data-loop]').forEach(function (v) {
-    if (reduce) {
-      v.removeAttribute('autoplay');
-      v.preload = 'none';
-      v.poster = v.dataset.still;
-      v.load(); // back to the poster if it had already started
-      return;
+  // ---- Timers drawn in pictures (count up, mm:ss).
+  function mmss(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  document.querySelectorAll('[data-timer]').forEach(function (el) {
+    var p = el.dataset.timer.split(':'), s = +p[0] * 60 + +p[1];
+    if (!reduce) setInterval(function () { el.textContent = mmss(++s); }, 1000);
+  });
+
+  // ---- The working notch at the top of the home page: the app's states
+  // (running, paused, over the timebox, next task, nothing planned).
+  document.querySelectorAll('[data-live]').forEach(function (ln) {
+    var tasks = [['Read about Motif', 10], ['Try the notch', 5], ['Water the plants', 15]], at = 0; // title, timebox (min)
+    var state = 'running', done = 0, since = Date.now(); // ms already counted, and from when
+    var hero = ln.closest('section'), rest = ln.querySelector('.ln-rest'), full = ln.querySelector('.ln-full');
+    var btn = function (k) { return hero.querySelector('[data-do="' + k + '"]'); };
+    var say = function (t) { hero.querySelector('[data-say]').textContent = t; };
+    var icons = { pause: btn('pause').innerHTML, done: btn('done').innerHTML, play: '<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.5 3.6v8.8L12.4 8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>' };
+    var elapsed = function () { return done + (state === 'running' ? Date.now() - since : 0); };
+    function time() {
+      var ms = elapsed(), box = tasks[at] ? tasks[at][1] * 60000 : 1, over = ms > box;
+      var t = over ? '+' + mmss(Math.floor((ms - box) / 1000)) : mmss(Math.floor(ms / 1000));
+      if (state === 'paused') t = 'Paused · ' + t;
+      ln.classList.toggle('over', over && state === 'running');
+      ln.style.setProperty('--p', Math.min(1, ms / box));
+      ln.querySelectorAll('.ntime').forEach(function (e) { e.textContent = t; });
     }
-    if (!('IntersectionObserver' in window)) return;
+    function draw() {
+      var idle = state === 'next' || state === 'empty', task = tasks[at];
+      ln.classList.toggle('running', state === 'running');
+      ln.classList.toggle('paused', state === 'paused');
+      ln.classList.toggle('idle', idle);
+      var title = task ? task[0] : "What's the one thing?";
+      rest.querySelector('.ln-lead').textContent = state === 'next' ? 'Next' : '';
+      rest.querySelector('.nt').textContent = title;
+      var big = full.querySelector('.nt');
+      big.textContent = title;
+      if (idle) {
+        var sub = document.createElement('small');
+        sub.textContent = task ? 'Next up · ~' + task[1] + 'm' : 'Nothing planned right now';
+        big.appendChild(sub);
+      }
+      // Running / paused: Pause, Done, Hide. Next: Start, Hide.
+      btn('pause').hidden = idle;
+      btn('pause').innerHTML = state === 'paused' ? icons.play : icons.pause;
+      btn('pause').setAttribute('aria-label', state === 'paused' ? 'Resume' : 'Pause');
+      btn('done').hidden = state === 'empty';
+      btn('done').innerHTML = state === 'next' ? icons.play : icons.done;
+      btn('done').setAttribute('aria-label', state === 'next' ? 'Start ' + title : 'Mark done');
+      time();
+    }
+    var act = {
+      pause: function () {
+        done = elapsed(); since = Date.now();
+        state = state === 'paused' ? 'running' : 'paused';
+        say(state === 'paused' ? 'Paused' : 'Running');
+      },
+      done: function () {
+        done = 0; since = Date.now();
+        if (state === 'next') { state = 'running'; say('Started ' + tasks[at][0]); return; }
+        at += 1;
+        state = tasks[at] ? 'next' : 'empty';
+        say(tasks[at] ? 'Done. Next: ' + tasks[at][0] : 'Done. Nothing planned.');
+      },
+      hide: function () { hidden(true); btn('show').focus({ preventScroll: true }); },
+      show: function () { hidden(false); }
+    };
+    function hidden(on) {
+      ln.classList.toggle('gone', on);
+      btn('show').hidden = !on;
+      hero.querySelector('[data-hint]').hidden = on;
+    }
+    Object.keys(act).forEach(function (k) { btn(k).addEventListener('click', function () { act[k](); draw(); }); });
+    draw();
+    setInterval(time, 1000);
+  });
+
+  // ---- The product shot: a task is typed and added, looped while on screen (a
+  // still frame with reduced motion).
+  document.querySelectorAll('[data-shot]').forEach(function (root) {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var typed = root.querySelector('.typed'), toks = root.querySelector('.cb-tokens'), text = typed.textContent, timers = [];
+    var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
+    function add() { typed.textContent = ''; toks.classList.remove('on'); root.classList.remove('typing'); root.classList.add('added'); }
+    function run() {
+      timers = [];
+      root.classList.remove('typing', 'added');
+      toks.classList.remove('on');
+      typed.textContent = '';
+      for (var i = 1; i <= text.length; i++) (function (i) {
+        at(1200 + i * 85, function () { typed.textContent = text.slice(0, i); root.classList.add('typing'); });
+      })(i);
+      var end = 1200 + text.length * 85;
+      at(end + 120, function () { toks.classList.add('on'); });
+      at(end + 2200, add);
+      at(end + 6000, run);
+    }
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (!e.isIntersecting) { v.pause(); return; }
-        var p = v.play();
-        if (p) p.catch(function () {}); // autoplay refused: the poster stays
+        timers.forEach(clearTimeout);
+        // The page arrives with the task typed: add it first, then loop.
+        if (e.isIntersecting) { at(root.classList.contains('typing') ? 2600 : 600, add); at(6400, run); }
       });
-    }, { threshold: 0.1 }).observe(v);
+    }, { threshold: 0.2 }).observe(root.parentElement);
   });
 
   // ---- Reveal on scroll.
