@@ -1,5 +1,5 @@
 // Motif site: scaled illustrations, scroll reveals and the small live bits
-// (the working notch, the product shot). No libraries.
+// (the working notch, the product shot, the highlights). No libraries.
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -237,6 +237,23 @@
         if (e.isIntersecting) { at(root.classList.contains('typing') ? 2600 : 600, add); at(6400, run); }
       });
     }, { threshold: 0.2 }).observe(root.parentElement);
+  });
+
+  // ---- Highlights: the arrows move one card; swipe and the arrow keys scroll too.
+  document.querySelectorAll('.hl-track').forEach(function (track) {
+    var btns = track.closest('section').querySelectorAll('[data-hl]'), cards = track.querySelectorAll('.hl');
+    function ends() {
+      btns[0].disabled = track.scrollLeft < 8;
+      btns[1].disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        track.scrollBy({ left: +b.dataset.hl * (cards[1].offsetLeft - cards[0].offsetLeft), behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', ends, { passive: true });
+    window.addEventListener('resize', ends);
+    ends();
   });
 
   // ---- Reveal on scroll.

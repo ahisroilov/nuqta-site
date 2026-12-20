@@ -89,78 +89,60 @@
   </div>
 </section>
 
-<!-- ============================================================ HOW IT WORKS -->
-<section id="how" class="sec">
-  <div class="wide split">
-    <div>
-      <h2 class="h-sec">How it works</h2>
-      <ol class="steps">
-        <li><p>Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> in any app. The Command bar opens on top of what you're doing.</p></li>
-        <li><p>Type the task. Add <kbd>~45m</kbd> if you want a 45-minute timebox, then press <kbd>Ctrl</kbd> <kbd>Enter</kbd> to start it.</p></li>
-        <li><p>The task and its timer sit in the notch at the top of your screen while you work.</p></li>
-      </ol>
-    </div>
-    <div class="reveal">
-      <div class="fit" data-w="640" data-h="520" role="img" aria-label="The Command bar with "Write launch post ~45m" typed, chips under it for Today and 45 minutes, and today's tasks below.">
-        <div class="mock cbar" aria-hidden="true">
-          <div class="cb-in"><span class="adot"></span><span class="typed">Write launch post ~45m</span><span class="caret" style="margin-left:-10px"></span></div>
-          <div class="cb-tokens on"><span class="chip acc">Today</span><span class="chip">45 min</span></div>
-          <div class="cb-line"></div>
-          <div class="cb-row"><span class="tm">09:00</span><span class="ring"></span><span class="ttl">Water the plants</span><span data-rep></span><span class="chip">15m</span></div>
-          <div class="cb-row"><span class="tm">11:30</span><span class="ring"></span><span class="ttl">Review two pull requests</span><span class="chip">30m</span></div>
-          <div class="cb-row sel"><span class="tm">16:30</span><span class="ring"></span><span class="ttl">Rehearse the talk</span><span class="meta">· 1/3 steps</span><span class="chip">45m</span></div>
-          <div class="cb-group">Any time</div>
-          <div class="cb-row"><span class="tm"></span><span class="ring"></span><span class="ttl">Renew the domain</span><span class="late">Thu 19</span><span class="chip">15m</span></div>
-          <div class="cb-foot"><span><b class="kbd">↵</b>Add</span><span><b class="kbd">Ctrl ↵</b>Add and start</span><span><b class="kbd">Tab</b>To Inbox</span></div>
-        </div>
-      </div>
+<!-- ============================================================ HIGHLIGHTS -->
+<section class="sec hls" aria-label="Highlights">
+  <div class="wide hl-head">
+    <h2 class="h-sec">A closer look</h2>
+    <div class="hl-nav">
+      <button type="button" data-hl="-1" aria-label="Previous">‹</button>
+      <button type="button" data-hl="1" aria-label="Next">›</button>
     </div>
   </div>
-</section>
-
-<!-- ============================================================ NOTCH -->
-<section id="notch" class="sec">
-  <div class="wide">
-    <div class="sec-head">
-      <h2 class="h-sec">Your current task stays at the top of the screen</h2>
-      <p class="lead">A compact bar sits flush against the top edge of your monitor, displaying your active task and elapsed time. It never takes keyboard focus, never pops up on its own, and clicks around it go straight to the window underneath.</p>
-    </div>
-    <div class="notch-row">
-      <div class="notch-cell">
-        <div class="stagebar"><span class="notch live"><span class="nd"></span><span class="nt">Rewrite the install guide</span><span class="ntime">38:12</span><span class="nline"><i style="width:62%"></i></span></span></div>
-        <h3>Active session</h3><p>Displays the task title, elapsed time, and a progress bar tied to your timebox.</p>
-      </div>
-      <div class="notch-cell">
-        <div class="stagebar"><span class="notch open"><span class="nd"></span><span class="nt">Edit the blog post<small>Next: Cut the intro in half</small></span><span class="ntime">38:12</span>
-          <span class="nb" title="Pause"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="4" y="3" width="3" height="10" rx="1.5"/><rect x="9" y="3" width="3" height="10" rx="1.5"/></svg></span>
-          <span class="nb acc" title="Done"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="nb" title="Hide"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="2.4" rx="1.2"/></svg></span>
-          <span class="nline"><i style="width:62%"></i></span></span></div>
-        <h3>Hover controls</h3><p>Hover to expand controls for pausing, completing, or hiding the notch. If the task has subtasks, the next step appears beneath the title.</p>
-      </div>
-      <div class="notch-cell">
-        <div class="stagebar"><span class="notch paused"><span class="nd"></span><span class="nt">Paused · Translate the FAQ</span><span class="ntime">12:40</span><span class="nline"><i style="width:30%"></i></span></span></div>
-        <h3>Auto-pause</h3><p>Locking your PC, entering sleep mode, or stepping away for 5 minutes pauses the timer automatically.</p>
-      </div>
-      <div class="notch-cell">
-        <div class="stagebar"><span class="notch over"><span class="nd"></span><span class="nt">Fix the sync bug</span><span class="ntime">+04:10</span><span class="nline"><i></i></span></span></div>
-        <h3>Timebox overrun</h3><p>If you pass your set timebox (e.g., 45 minutes), the timer turns amber. No alarms or popups.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ ONE TASK + TASK HUB -->
-<section id="hub" class="sec">
-  <div class="wide">
-    <div class="hub-intro">
-      <div>
-        <h2 class="h-sec">One task in focus, the rest waiting in the Task hub</h2>
-      </div>
-      <p class="lead">If you start another task, Motif first asks what happens to the current one: done, back on the list, or dropped. Everything else waits in the Task hub, where you drag tasks onto a day, and finished sessions stay on the calendar.</p>
-    </div>
-    <div class="hub-preview reveal" role="img" aria-label="A week in the Task Hub showing completed focus sessions, planned tasks, and the current session.">
-      <div class="mock win hub" aria-hidden="true">
+  <div class="hl-track" tabindex="0" role="group" aria-label="Highlights, scroll sideways">
+    <ul role="list">
+      <li class="hl">
+        <div class="hl-vis"><div class="fit " data-w="640" data-h="400" role="img" aria-label="The Command bar with Gym ~45m every mon wed fri typed, and today below.">
+<div class="mock cbar" aria-hidden="true">
+  <div class="cb-in"><span class="adot"></span><span class="typed">Gym ~45m every mon wed fri</span><span class="caret"></span></div>
+  <div class="cb-tokens on"><span class="chip">45 min</span><span class="chip acc"><span data-rep></span>Mon Wed Fri</span></div>
+  <div class="cb-line"></div>
+  <div class="cb-row"><span class="tm">09:00</span><span class="ring"></span><span class="ttl">Water the plants</span><span data-rep></span><span class="chip">15m</span></div>
+  <div class="cb-row"><span class="tm">11:30</span><span class="ring"></span><span class="ttl">Review two pull requests</span><span class="chip">30m</span></div>
+  <div class="cb-row sel"><span class="tm">16:30</span><span class="ring"></span><span class="ttl">Rehearse the talk</span><span class="meta">· 1/3 steps</span><span class="chip">45m</span></div>
+  <div class="cb-foot"><span><b class="kbd">↵</b>Add</span><span><b class="kbd">Ctrl ↵</b>Add and start</span><span><b class="kbd">Tab</b>To Inbox</span></div>
+</div>
+</div></div>
+        <p><b>One shortcut, from any app.</b> Ctrl+Shift+Space opens the Command bar on top of what you're doing.</p>
+      </li>
+      <li class="hl">
+        <div class="hl-vis"><div class="fit desk-fit" data-w="460" data-h="340" data-max="1.4" role="img" aria-label="The open notch at the top of the screen, over a document.">
+<div class="mock desk" aria-hidden="true"><span class="notch open"><span class="nd"></span><span class="nt">Edit the blog post<small>Next: Cut the intro in half</small></span><span class="ntime">38:12</span><span class="nb"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="4" y="3" width="3" height="10" rx="1.5"/><rect x="9" y="3" width="3" height="10" rx="1.5"/></svg></span><span class="nb acc"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nb"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="2.4" rx="1.2"/></svg></span><span class="nline"><i style="width:62%"></i></span></span><div class="sheet"><i style="width:46%"></i><i></i><i></i><i style="width:92%"></i><i style="width:64%"></i><b></b><i></i><i style="width:88%"></i></div></div>
+</div></div>
+        <p><b>Always in sight.</b> The notch shows the task you're on and how long you've been at it. Point at it to pause, finish or hide it.</p>
+      </li>
+      <li class="hl">
+        <div class="hl-vis"><div class="fit " data-w="640" data-h="500" role="img" aria-label="The switch question: the current task is done, not finished yet, or no longer needed.">
+<div class="mock cbar" aria-hidden="true" style="padding:0">
+          <div class="sw">
+            <h4>Switch tasks?</h4>
+            <div class="sw-cards">
+              <div class="sw-card"><span class="pring"></span><div><small>Now · 23m in focus</small><b>Write the quarterly report</b></div></div>
+              <span class="sw-arrow">→</span>
+              <div class="sw-card"><span class="pplay"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1v8l7-4z"/></svg></span><div><small>Next</small><b>Reply to design notes</b></div></div>
+            </div>
+            <p>The current task is…</p>
+            <div class="sw-opt sel"><span class="k">D</span><div><b>Done</b><small>Mark it finished</small></div></div>
+            <div class="sw-opt"><span class="k">L</span><div><b>Not finished yet</b><small>Back to your list, continue later</small></div></div>
+            <div class="sw-opt"><span class="k">X</span><div><b>No longer needed</b><small>Drop it from your list</small></div></div>
+            <div class="sw-keep"><span>Keep working on it</span><b class="kbd">Esc</b></div>
+          </div>
+</div>
+</div></div>
+        <p><b>A question before you switch.</b> Start something else and Motif asks what happens to the task you're on.</p>
+      </li>
+      <li class="hl">
+        <div class="hl-vis"><div class="fit clipped" data-w="640" data-h="520" role="img" aria-label="The Task hub with the Inbox and the first days of a week.">
+      <div class="mock win hub crop" aria-hidden="true">
         <aside class="hub-side">
           <div class="hub-logo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="nav-it on"><svg width="17" height="17" viewBox="0 0 20 20"><path d="M7 5h10M7 10h10M7 15h10M3 5h.5M3 10h.5M3 15h.5"/></svg>Tasks</div>
@@ -186,29 +168,146 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <figure class="hub-agenda">
-      <figcaption><strong>Friday, Nov 20</strong><span>1h 01m focus today</span></figcaption>
-      <ul class="hub-examples" role="list">
-        <li><time>14:48</time><div>Write the quarterly report<small class="hub-active">In focus</small></div></li>
-        <li><time>16:30</time><div>Rehearse the talk<small>45 min timebox</small></div></li>
-        <li><time>17:30</time><div>Call the bank</div></li>
-        <li><time>18:30</time><div>Gym<small>Repeats Mon, Wed, Fri</small></div></li>
-      </ul>
-    </figure>
-    <p class="more"><a href="features.html">Every feature, explained →</a></p>
+</div></div>
+        <p><b>Your week in one window.</b> The Task hub shows what you finished next to what you planned.</p>
+      </li>
+      <li class="hl">
+        <div class="hl-vis"><div class="fit c" data-w="560" data-h="440" role="img" aria-label="The Break window with a countdown and the buttons +5 minutes and Start next session.">
+        <div class="mock brk" aria-hidden="true">
+          <div class="brk-head"><span class="adot"></span><span>Break</span><span>7:42 left</span></div>
+          <div class="breath"><span></span></div>
+          <h5>Rest your eyes</h5>
+          <p>Look at something far away for 20 seconds. Breathe with the circle.</p>
+          <div class="btns"><span>+5 minutes</span><span class="p">Start next session</span></div>
+        </div>
+</div></div>
+        <p><b>A break when the session ends.</b> Motif suggests one and never starts the next session for you.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
-<!-- ============================================================ PRIVACY TABLE -->
+<!-- ============================================================ HOW IT WORKS -->
+<section id="how" class="sec tint">
+  <div class="wide">
+    <h2 class="h-sec">How it works</h2>
+    <ol class="steps-row" role="list">
+      <li><p>Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> in any app. The Command bar opens on top of what you're doing.</p></li>
+      <li><p>Type the task. Add <kbd>~45m</kbd> if you want a 45-minute timebox, then press <kbd>Ctrl</kbd> <kbd>Enter</kbd> to start it.</p></li>
+      <li><p>The task and its timer sit in the notch at the top of your screen while you work.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ STORY: THE NOTCH -->
+<section id="notch" class="sec">
+  <div class="wide">
+    <div class="split story">
+      <div>
+        <h2 class="h-sec">Your current task stays at the top of the screen</h2>
+        <p class="lead">You're writing a report and a message comes in. You answer it, look up, and the notch still says "Write the quarterly report". You know what to go back to, and that you've already put 38 minutes into it.</p>
+      </div>
+      <div class="panel"><div class="fit c" data-w="330" data-h="266" data-max="1.5" role="img" aria-label="Three states of the notch: running with its time, paused, and past its timebox with the time in amber.">
+<div class="mock edges" aria-hidden="true"><div class="edge"><span class="notch live"><span class="nd"></span><span class="nt">Write the quarterly report</span><span class="ntime">38:12</span><span class="nline"><i style="width:62%"></i></span></span></div><div class="edge"><span class="notch paused"><span class="nd"></span><span class="nt">Paused · Translate the FAQ</span><span class="ntime">12:40</span><span class="nline"><i style="width:30%"></i></span></span></div><div class="edge"><span class="notch over"><span class="nd"></span><span class="nt">Fix the sync bug</span><span class="ntime">+04:10</span><span class="nline"><i style="width:100%"></i></span></span></div></div>
+</div></div>
+    </div>
+    <ul class="details" role="list">
+      <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l13 7-5.6 1.6L9.6 18z"/></svg><h3>Controls on hover</h3><p>Point at the notch to pause, finish or hide it. Clicks around it go to the window underneath.</p></li>
+      <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><h3>It pauses itself</h3><p>Lock your PC, let it sleep, or step away for 5 minutes, and the timer stops.</p></li>
+      <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg><h3>Timebox overrun</h3><p>Past the time you set, the clock turns amber. No alarm, no popup.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ STORY: ONE TASK -->
+<section id="switch" class="sec tint">
+  <div class="wide">
+    <div class="centered">
+      <h2 class="h-sec">You can only focus on one task at a time</h2>
+      <p class="lead">You're halfway through a report when you remember an email. Start the email, and Motif first asks about the report: is it done, not finished yet, or no longer needed? One key answers it, and nothing is left hanging.</p>
+    </div>
+    <div class="solo"><div class="fit c" data-w="640" data-h="500" data-max="1.15" role="img" aria-label="Switch tasks? Now: Write the quarterly report, 23 minutes in focus. Next: Reply to design notes. The current task is: Done, Not finished yet, or No longer needed.">
+<div class="mock cbar" aria-hidden="true" style="padding:0">
+          <div class="sw">
+            <h4>Switch tasks?</h4>
+            <div class="sw-cards">
+              <div class="sw-card"><span class="pring"></span><div><small>Now · 23m in focus</small><b>Write the quarterly report</b></div></div>
+              <span class="sw-arrow">→</span>
+              <div class="sw-card"><span class="pplay"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1v8l7-4z"/></svg></span><div><small>Next</small><b>Reply to design notes</b></div></div>
+            </div>
+            <p>The current task is…</p>
+            <div class="sw-opt sel"><span class="k">D</span><div><b>Done</b><small>Mark it finished</small></div></div>
+            <div class="sw-opt"><span class="k">L</span><div><b>Not finished yet</b><small>Back to your list, continue later</small></div></div>
+            <div class="sw-opt"><span class="k">X</span><div><b>No longer needed</b><small>Drop it from your list</small></div></div>
+            <div class="sw-keep"><span>Keep working on it</span><b class="kbd">Esc</b></div>
+          </div>
+</div>
+</div></div>
+    <ul class="details" role="list">
+      <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><h3>D for done</h3><p>The task is finished and stays in your history.</p></li>
+      <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4.5 11.5 9 16M5 11.5h9a5 5 0 0 1 5 5V18"/></svg><h3>L for later</h3><p>It goes back on your list for when you have time.</p></li>
+      <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><h3>X to drop it</h3><p>It leaves your list. The calendar keeps it, crossed out.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ STORY: TASK HUB -->
+<section id="hub" class="sec">
+  <div class="wide">
+    <div class="split story wide-left">
+      <div class="panel bare"><div class="fit clipped" data-w="760" data-h="600" role="img" aria-label="The Task hub: an Inbox on the left and a week with finished sessions, the current one and planned tasks.">
+      <div class="mock win hub crop" aria-hidden="true">
+        <aside class="hub-side">
+          <div class="hub-logo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="nav-it on"><svg width="17" height="17" viewBox="0 0 20 20"><path d="M7 5h10M7 10h10M7 15h10M3 5h.5M3 10h.5M3 15h.5"/></svg>Tasks</div>
+          <div class="nav-it"><svg width="17" height="17" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.5"/></svg>Focus</div>
+          <div class="nav-it"><svg width="17" height="17" viewBox="0 0 20 20"><circle cx="5" cy="6" r="1.4"/><circle cx="11" cy="6" r="1.4"/><circle cx="8" cy="11" r="1.4"/><circle cx="14" cy="14" r="1.4"/></svg>Settings</div>
+          <div class="hub-chip"><img src="img/medals/medal-14.svg" alt="">16 days</div>
+        </aside>
+        <div class="hub-main">
+          <div class="hub-top"><h5>Tasks</h5><span class="circ">‹</span><span class="circ">›</span><span class="hub-date">Nov 16 - 22, 2026</span><div class="seg"><span>Day</span><span class="on">Week</span><span>Month</span></div><div class="caps"><span>–</span><span>✕</span></div></div>
+          <div class="hub-sum">15 done · 12h 21m focus this week</div>
+          <div class="hub-body">
+            <div class="card inbox">
+              <h6>Inbox <span>4</span></h6>
+              <div class="ib-add"><i>+</i>Add a task</div>
+              <div class="ib-grp warn">OVERDUE · 1</div>
+              <div class="ib-row"><span class="ring"></span><div>Renew the domain<small><b>Yesterday</b> · ~15m</small></div></div>
+              <div class="ib-grp" style="margin-top:14px">NO DAY · 3</div>
+              <div class="ib-row"><span class="ring"></span><div>Book flights</div></div>
+              <div class="ib-row"><span class="ring"></span><div>Pick a birthday present<small>~45m</small></div></div>
+              <div class="ib-row"><span class="ring"></span><div>Renew passport<small>1/2 steps</small></div></div>
+            </div>
+            <div class="card cal" data-week></div>
+          </div>
+        </div>
+      </div>
+</div></div>
+      <div>
+        <h2 class="h-sec">Everything else waits in the Task hub</h2>
+        <p class="lead">"Renew passport" comes to mind at lunch. It has no date yet, so it goes to the Inbox and out of your head. When you find a free hour on Tuesday, you drag it there.</p>
+        <p class="more"><a class="arrow" href="features.html">Every feature, explained ›</a></p>
+      </div>
+    </div>
+    <ul class="details" role="list">
+      <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.5-7.5h11L20 13v5.5H4zM4 13h4.5l1.5 2.5h4l1.5-2.5H20"/></svg><h3>An Inbox first</h3><p>Tasks without a day wait here, with overdue ones on top.</p></li>
+      <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4M9 14.5h6"/></svg><h3>Drag to a day</h3><p>Drop a task on the calendar and it snaps to 15 minutes.</p></li>
+      <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1L5 9M5 4.5V9h4.5M12 8.5V12l2.5 1.8"/></svg><h3>Honest history</h3><p>Finished sessions and dropped tasks stay where they happened.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ PRIVACY -->
 <section id="privacy" class="sec tint">
   <div class="wide">
-    <div class="sec-head">
-      <h2 class="h-sec">Your data stays on your PC, except in these cases</h2>
-      <p class="lead">Your tasks, sessions, notes, and streaks are stored locally on your PC. Data leaves your machine only in these specific cases:</p>
-    </div>
-    <div>
+    <h2 class="h-sec">Your data stays on your PC</h2>
+    <ul class="cols" role="list">
+      <li><h3>No account.</h3><p>There is nothing to sign up for. You activate Motif with a license key.</p></li>
+      <li><h3>Stays on your PC.</h3><p>Your tasks, sessions, notes and streaks are in a local database on your PC.</p></li>
+      <li><h3>Sync only if you turn it on.</h3><p>It's off by default and uses a hidden app folder in your own Google Drive. Motif has no servers of its own.</p></li>
+    </ul>
+    <details class="more-data">
+      <summary>What goes online, in detail</summary>
       <table class="ptable">
         <thead><tr><th>Data</th><th>When</th><th>Destination</th></tr></thead>
         <tbody>
@@ -218,16 +317,31 @@
           <tr><td>Analytics, crash reports, ads</td><td class="never">Never.</td><td>None</td></tr>
         </tbody>
       </table>
-      <div class="copy">
-        <p>Google Drive sync is optional and off by default. If you turn it on, the copy goes to a hidden app folder in your own Google Drive, and your PCs share one task list. Motif has no servers of its own, so it never holds your data.</p>
-        <p>Full details are in the <a href="privacy.html">privacy policy</a>.</p>
-      </div>
-    </div>
+    </details>
+    <p class="fine">Full details are in the <a href="privacy.html">privacy policy</a>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ TECH SPECS -->
+<section id="specs" class="sec">
+  <div class="wide">
+    <h2 class="h-sec">Tech specs</h2>
+    <dl class="specs">
+      <div><dt>Price</dt><dd>$9.99 once until March 1, 2027, then $14.99. Checkout by Polar; the installer and license key arrive by email.</dd></div>
+      <div><dt>Compatibility</dt><dd>Windows 11, 64-bit. A Mac version is planned, with no date.</dd></div>
+      <div><dt>Install</dt><dd>For your user account only, no admin rights needed<sup><a href="#fn1" id="r1" aria-label="Footnote 1">1</a></sup></dd></div>
+      <div><dt>License</dt><dd>Up to 3 PCs. Works offline after activation.</dd></div>
+      <div><dt>Your data</dt><dd>A local database on your PC. Optional sync through your own Google Drive.</dd></div>
+      <div><dt>Speed</dt><dd>About 110 ms to the system tray, 25 ms to open the Command bar, 54 MB of memory when idle<sup><a href="#fn2" id="r2" aria-label="Footnote 2">2</a></sup></dd></div>
+      <div><dt>Notifications</dt><dd>None</dd></div>
+      <div><dt>AI</dt><dd>None</dd></div>
+      <div><dt>Updates</dt><dd>Built in. Motif checks about once a week and installs only when you press Update.</dd></div>
+    </dl>
   </div>
 </section>
 
 <!-- ============================================================ WHY PAY, FOUNDER NOTE -->
-<section id="why" class="sec">
+<section id="why" class="sec tint">
   <div class="wide aside">
     <h2 class="h-sec">Why a <span style="white-space:nowrap">one-time</span> $9.99</h2>
     <div class="why-text">
@@ -244,46 +358,13 @@
   </div>
 </section>
 
-<!-- ============================================================ PRICING -->
-<section id="pricing" class="sec pricing">
-  <div class="wrap">
-    <div class="price-preview" role="img" aria-label="Motif's focus notch at the top of a Windows desktop, showing the current task and its timer.">
-      <img src="img/wallpaper.webp" alt="" width="2000" height="1250" loading="lazy" decoding="async">
-      <div class="notch" aria-hidden="true">
-        <span class="nd"></span><span class="nt">Write the quarterly report</span><span class="ntime">18:40</span>
-        <span class="nline"><i></i></span>
-      </div>
-    </div>
-    <div class="price">
-      <h2>Buy it once and keep it</h2>
-      <p class="price-discount">Launch price · until March 1, 2027</p>
-      <div class="price-amounts">
-        <span class="price-original" aria-hidden="true"></span>
-        <strong class="price-current"><span class="sr-only">Launch price </span>$9.99</strong>
-        <span class="price-once">once</span>
-      </div>
-      <p class="price-terms">Then $14.99. No subscription, no account, no ads.</p>
-      <a class="btn" href="https://buy.polar.sh/polar_cl_n5zw4waBRvlHAFTUboq6AXlqnlReFxfe9YLOI2bd5Yn">Get Motif</a>
-      <p class="fine">No refunds, except where the law requires one. Please check that your PC runs Windows 11 (64-bit) before you buy.</p>
-      <p class="fine">Checkout handled by Polar. Installer and license key delivered via email.</p>
-      <p class="fine">Windows may show a SmartScreen warning because the installer isn't code-signed yet. Choose More info → Run anyway. No admin rights needed.</p>
-      <p class="price-system">Windows 11 · 64-bit · Works offline after activation</p>
-      <ul class="price-benefits" role="list">
-        <li>All features included</li>
-        <li>License valid on up to 3 PCs</li>
-        <li>Local-first data storage</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <!-- ============================================================ FAQ -->
 <section id="faq" class="sec">
   <div class="wide aside">
     <div class="sec-head"><h2 class="h-sec">Questions you might have</h2></div>
     <div class="faq">
       <details><summary>Is it a subscription?</summary><p>No. You pay once and keep it: $9.99 until March 1, 2027, then $14.99.</p></details>
-      <details><summary>Will Windows warn me when I install it?</summary><p>It may. Until the installer is code-signed, Windows SmartScreen can show "Windows protected your PC" for a new app. Choose "More info", then "Run anyway". The installer installs for your account only and never asks for admin rights.</p></details>
+      <details><summary>Will Windows warn me when I install it?</summary><p>It may. Until the installer is code-signed, SmartScreen can show "Windows protected your PC": choose "More info", then "Run anyway". It installs for your account only and never asks for admin rights.</p></details>
       <details><summary>Does it work offline?</summary><p>Yes. It needs the internet once, to activate your key. After that it checks the key about once a month when you happen to be online - being offline never locks it.</p></details>
       <details><summary>Where is my data stored?</summary><p>In a local database in your Windows user folder. With sync on, a copy also goes to a hidden app folder in your own Google Drive. <a href="privacy.html">Privacy policy</a></p></details>
       <details><summary>Which computers does Motif run on?</summary><p>Windows 11, 64-bit. Windows 10 should work too, but it has not been tested yet, so it is not promised.</p></details>
@@ -298,21 +379,26 @@
   </div>
 </section>
 
-<!-- ============================================================ FINAL -->
-<section class="final">
+<!-- ============================================================ CLOSING: BUY -->
+<section id="pricing" class="sec tint closing">
   <div class="wrap">
-    <img class="icon" src="icon.svg" alt="" width="96" height="96">
-    <h2 class="h-final">Pick one task and finish it</h2>
-    <div class="ctas">
-      <a class="btn" href="https://buy.polar.sh/polar_cl_n5zw4waBRvlHAFTUboq6AXlqnlReFxfe9YLOI2bd5Yn">Buy Motif - $9.99</a>
-      <a class="arrow" href="guide.html">Read the guide</a>
-    </div>
+    <img src="icon.svg" alt="" width="72" height="72">
+    <h2>Motif</h2>
+    <p class="lead">Your focus, beautifully pinned.</p>
+    <p class="price"><strong>$9.99</strong> then $14.99 after March 1, 2027</p>
+    <a class="btn" href="https://buy.polar.sh/polar_cl_n5zw4waBRvlHAFTUboq6AXlqnlReFxfe9YLOI2bd5Yn">Buy for $9.99</a>
+    <p class="fine">One-time purchase. Windows 11, 64-bit.</p>
+    <p class="fine">No refunds, except where the law requires one. Please check that your PC runs Windows 11 (64-bit) before you buy.</p>
   </div>
 </section>
 
 </main>
 
 <footer class="foot">
+  <ol class="wide footnotes">
+    <li id="fn1">Windows may show a SmartScreen warning because the installer isn't code-signed yet. Choose More info → Run anyway. No admin rights needed. <a href="#r1" aria-label="Back to the text">↑</a></li>
+    <li id="fn2">Median measurements from release builds on Windows 11 (November 2026). Results vary by hardware. <a href="#r2" aria-label="Back to the text">↑</a></li>
+  </ol>
   <div class="wide foot-cols">
     <div>
       <p class="foot-brand"><img src="icon.svg" alt="" width="20" height="20"> Motif</p>
