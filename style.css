@@ -218,7 +218,7 @@ section { position: relative; }
 /* ---- Notch (always dark, like the app) */
 .notch { position: relative; display: inline-flex; align-items: center; gap: 9px; height: 30px; padding: 0 14px 1px 12px; min-width: 220px; max-width: 320px; background: #101012; color: #f3f2ef; border-radius: 0 0 16px 16px; font: 600 12px/1 var(--font); white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 8px 22px rgba(0, 0, 0, 0.16); }
 .notch .nd { width: 8px; height: 8px; border-radius: 50%; background: #5a5ce6; flex: none; }
-.notch .nt { overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+.notch .nt { overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; line-height: 1.35; }
 .notch .ntime { color: #b5b3ae; font-variant-numeric: tabular-nums; font-weight: 600; margin-left: 6px; }
 .notch .nline { position: absolute; left: 14px; right: 14px; bottom: 0; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
 .notch .nline i { display: block; height: 100%; width: 40%; background: #5a5ce6; border-radius: 2px; }
@@ -230,7 +230,7 @@ section { position: relative; }
 .notch .nbtn { width: 20px; height: 20px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); display: grid; place-items: center; margin-right: -8px; flex: none; }
 .notch .nbtn svg { width: 9px; height: 9px; fill: #f3f2ef; }
 .notch.open { height: 42px; width: 400px; max-width: none; border-radius: 0 0 21px 21px; padding: 0 5px 1px 17px; gap: 6px; }
-.notch.open .nt { display: flex; flex-direction: column; gap: 4px; }
+.notch.open .nt { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
 .notch.open .nt small { color: #b5b3ae; font-weight: 500; font-size: 11px; }
 .notch.open .ntime { margin-right: 6px; }
 .notch.open .nb { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #2a2a2d; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); flex: none; }

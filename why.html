@@ -17,48 +17,37 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=16">
   <style>
-
-    .story { --serif: var(--font); --hand: var(--font); --warm: #e0a458; }
-    .story-hero { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; padding: 88px 0 24px; }
-    .story-hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.02em; margin: 0; }
-    .story-hero .lead { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 24px); }
-    .portrait {
-      position: relative; justify-self: center; width: 260px; margin: 0; padding: 12px 12px 6px;
-      background: #f6f2ea; border-radius: 2px; transform: rotate(-3deg);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 14px 34px rgba(0, 0, 0, 0.35);
-    }
-    .portrait::before {
-      content: ''; position: absolute; top: -13px; left: 50%; width: 92px; height: 28px; margin-left: -46px;
-      background: rgba(235, 222, 190, 0.78); transform: rotate(4deg);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-    }
-    .portrait img { display: block; width: 100%; height: auto; }
-    .portrait figcaption { font-family: var(--hand); font-size: 26px; line-height: 1.6; color: #3a362f; text-align: center; }
+    .story-hero { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--s5); align-items: center; padding: 96px 0 var(--s3); }
+    .story-hero h1 { font-size: clamp(40px, 5vw, 60px); margin: 0; }
+    .portrait { margin: 0; }
+    .portrait img { display: block; width: 100%; height: auto; border-radius: 20px; }
+    .portrait figcaption { margin-top: 10px; color: var(--text-3); font-size: var(--fs-small); text-align: center; }
 
     .tale { max-width: 660px; margin: 0 auto; padding-bottom: 120px; }
-    .tale h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.6vw, 40px); letter-spacing: -0.015em; line-height: 1.15; margin: 80px 0 18px; }
-    .tale p, .tale li { font-family: var(--serif); font-size: 21px; line-height: 1.65; color: var(--text-2); }
+    .tale h2 { font-size: clamp(27px, 3vw, 34px); margin: var(--s5) 0 var(--s2); }
+    .tale p, .tale li { font-size: 19px; line-height: 1.6; color: var(--text-2); }
     .tale p { margin: 0 0 20px; }
     .tale b { color: var(--text); font-weight: 600; }
     .tale ul { list-style: none; padding: 0; margin: 0; }
-    .tale li { position: relative; padding-left: 30px; margin: 0 0 14px; }
-    .tale li::before { content: ''; position: absolute; left: 4px; top: 0.72em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .tale li { position: relative; padding-left: 26px; margin: 0 0 14px; }
+    .tale li::before { content: ''; position: absolute; left: 4px; top: 0.68em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-    .art { display: block; width: 100%; height: auto; margin: 8px 0 28px; color: var(--text-2); }
+    .art { display: block; width: 100%; height: auto; margin: var(--s2) 0 var(--s3); color: var(--text-3); }
     .art .ink { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .art .soft { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; opacity: 0.45; }
     .art .route { fill: none; stroke: var(--accent-text); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 9; }
     .art .dot { fill: var(--accent); }
-    .art .glow { fill: var(--warm); }
-    .art .label { font-family: var(--hand); font-size: 24px; fill: var(--text); }
+    .art .glow { fill: #e0a458; }
+    .art .label { font-size: 18px; fill: var(--text); }
 
-    .tale .sign { font-family: var(--hand); font-size: 44px; line-height: 1; color: var(--text); margin: 28px 0 0; transform: rotate(-4deg); transform-origin: left center; }
-    .story .btn { margin-top: 40px; }
+    .tale .sign { font-size: 24px; font-weight: 600; color: var(--text); margin: var(--s3) 0 0; }
+    .story .btn { margin-top: var(--s4); }
 
     @media (max-width: 760px) {
-      .story-hero { grid-template-columns: 1fr; gap: 8px; padding-top: 56px; text-align: center; }
-      .portrait { order: -1; width: 210px; margin: 12px auto 28px; }
-      .tale p, .tale li { font-size: 19px; }
+      .story-hero { grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding-top: var(--s4); }
+      .portrait { order: -1; width: 180px; }
+      .portrait figcaption { text-align: left; }
+      .tale p, .tale li { font-size: 18px; }
     }
   </style>
 </head>
@@ -79,7 +68,7 @@
 <main class="wrap">
   <div class="story-hero">
     <div>
-      <p class="eyebrow">The story</p>
+      <p class="label">The story</p>
       <h1>Why I'm building Motif</h1>
       <p class="lead">A short note from the person who made it.</p>
     </div>
