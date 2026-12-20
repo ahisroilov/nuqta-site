@@ -657,7 +657,7 @@ section { position: relative; }
 .founder img { display: block; width: 132px; height: 132px; object-fit: cover; border-radius: 12px; }
 .founder p { margin-bottom: 12px; font-size: 17px; color: var(--text-2); }
 .founder .by { color: var(--text); font-weight: 600; }
-.founder p:last-child { margin: 0; }
+.founder .by { margin: 0; }
 
 .faq { margin: -24px 0 0; }
 .faq details { border-bottom: 1px solid var(--line); }
@@ -676,7 +676,6 @@ section { position: relative; }
 .foot .foot-h { margin: 0 0 12px; font-size: 13px; color: var(--text); font-weight: 600; }
 .foot a { display: block; color: var(--text-2); margin: 0 0 8px; }
 .foot a:hover { color: var(--text); }
-.foot a.foot-story { display: inline; color: var(--accent-text); font-size: 15px; font-weight: 600; }
 .foot p { margin: 10px 0 0; max-width: 26em; }
 
 /* Links to the sections of a long page. */
