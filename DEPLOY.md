@@ -16,7 +16,7 @@ Target: **Cloudflare Pages**, project `motiif`, custom domains `motiif.one` + `w
 
 - Plain static HTML/CSS/JS. No framework, no `package.json`, no build step, no bundler config.
 - Files served: `index.html`, `guide.html`, `changelog.html`, `privacy.html`, `style.css?v=10`, `app.js?v=7`,
-  `icon.svg`, `fonts/` (Geist woff2 + licence), `img/` (`wallpaper.webp`, `medals/*.svg`).
+  `icon.svg`, `img/` (`wallpaper.webp`, `medals/*.svg`).
 - Repo-only files that are currently also served publicly: `CNAME`, `README.md` (and now this file).
 - Internal links are relative (`guide.html`, `guide.html#keys`, ...). External links: Polar checkout
   `https://buy.polar.sh/polar_cl_n5zw…` (6 places, all absolute), Google/Polar policy pages, `mailto:`.
@@ -67,7 +67,7 @@ No existing file was changed. New files:
 | File | Purpose |
 |---|---|
 | `404.html` | "Page not found" page in the site's style; absolute paths (`/style.css?v=10`) so it works at any depth; `noindex` |
-| `scripts/build.mjs` | Copies the public files into `dist/`: root `*.html *.css *.js *.svg`, `_headers`, `_routes.json`, `fonts/`, `img/`. Repo files never become URLs |
+| `scripts/build.mjs` | Copies the public files into `dist/`: root `*.html *.css *.js *.svg`, `_headers`, `_routes.json`, `img/`, `updates/`. Repo files never become URLs |
 | `package.json` | `build` = `node scripts/build.mjs`; `deploy:cf` = build + `npx wrangler pages deploy dist --project-name motiif`. No dependencies |
 | `wrangler.toml` | `name = "motiif"`, `pages_build_output_dir = "dist"`, `compatibility_date = "2026-12-01"` |
 | `_headers` | `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload` on `/*` (same as Netlify) |
