@@ -1,10 +1,10 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "notes": [
-    "The Buy Motif link opens the new website, motiif.one."
+    "A new app icon: a soft, plush \"m\". It is also in the tray, the installer and the welcome screen."
   ],
   "windows": {
-    "file": "Motif_1.0.1_x64-setup.exe",
-    "signature": "untrusted comment: signature from tauri secret key\nRURAoGNc1qRG54dhOYkjk7uyrYWJiMqnzSWFgtM+i1vmrIK8Tk/AaE+Ufln9MJSm0M+8ZHI6eunJRi7zhXRUx/jKIoCnlYnq/gE=\ntrusted comment: timestamp:1797603503\tfile:Motif_1.0.1_x64-setup.exe\tversion:1.0.1\nTQWebF6RdBOME4koFukwsUCc1CFaX4oeJ3nX8C5f853vOdNB7haM0UoKBh4Iy92YxHUU7NHe7cWjfpq4FpyYCw==\n"
+    "file": "Motif_1.0.2_x64-setup.exe",
+    "signature": "untrusted comment: signature from tauri secret key\nRURAoGNc1qRG5+56ESG47k9SXHm9I8I/jbUylqPOHCShkuh4wnb1lI2UrOy8Z++vTZ4cMdDkzalF23wl1TkJPGjQYj9ke3797wU=\ntrusted comment: timestamp:1797826855\tfile:Motif_1.0.2_x64-setup.exe\tversion:1.0.2\njb3lu2Svy5jQJj6KLjQoabHF22ZC+FaOx23o51nutX3f1omjVOY/8R8Thbejt/cgU3iFw8dx4Ek/LiNDWXMtCw==\n"
   }
 }
