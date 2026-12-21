@@ -528,7 +528,6 @@ section { position: relative; }
 .hero .lead { margin-left: auto; margin-right: auto; }
 .hero .ctas { justify-content: center; }
 .hero-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 var(--s3); font-size: 20px; font-weight: 500; }
-.hero-brand img { border-radius: 9px; }
 
 
 /* The product video, under the hero's buttons. */
@@ -671,7 +670,6 @@ sup a { padding: 4px; }
 
 /* Closing: buy */
 .closing { text-align: center; }
-.closing img { border-radius: 17px; }
 .closing h2 { margin-top: var(--s2); font-size: 34px; }
 .closing .lead { margin: var(--s1) auto 0; }
 .closing .price { margin: var(--s3) 0; color: var(--text-2); }
