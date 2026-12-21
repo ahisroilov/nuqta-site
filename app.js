@@ -1,9 +1,36 @@
 // Motif site: scaled illustrations, scroll reveals and the small live bits
-// (the working notch, the product shot, the highlights). No libraries.
+// (the header, the product shot, the highlights). No libraries.
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Header: hides after 8px of scrolling down, returns after 8px up
+  // (DESIGN.md, Navigation). Classes only; the look is in style.css.
+  var nav = document.querySelector('.nav');
+  if (nav) (function () {
+    var hover = window.matchMedia('(hover: hover)'), last = 0, run = 0, queued = false;
+    // An open menu, focus inside, or the pointer over it keeps the header.
+    function held() {
+      return nav.querySelector('[aria-expanded="true"]') || nav.contains(document.activeElement) || (hover.matches && nav.matches(':hover'));
+    }
+    function update() {
+      queued = false;
+      // Kept inside the page: a rubber-band bounce is not a change of direction.
+      var end = document.documentElement.scrollHeight - window.innerHeight;
+      var y = Math.max(0, Math.min(window.scrollY, end)), d = y - last;
+      last = y;
+      if (d) run = d > 0 === run > 0 ? run + d : d;
+      nav.classList.toggle('is-top', y < 8);
+      if (y < 8 || run <= -8) nav.classList.remove('is-hidden');
+      else if (run >= 8 && y > 80 && !held()) nav.classList.add('is-hidden');
+    }
+    window.addEventListener('scroll', function () {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    last = window.scrollY;
+    update();
+  })();
 
   // ---- Illustrations drawn at a fixed design size, scaled to their box.
   function fitAll() {
@@ -140,74 +167,6 @@
   document.querySelectorAll('[data-timer]').forEach(function (el) {
     var p = el.dataset.timer.split(':'), s = +p[0] * 60 + +p[1];
     if (!reduce) setInterval(function () { el.textContent = mmss(++s); }, 1000);
-  });
-
-  // ---- The working notch at the top of the home page: the app's states
-  // (running, paused, over the timebox, next task, nothing planned).
-  document.querySelectorAll('[data-live]').forEach(function (ln) {
-    var tasks = [['Read about Motif', 10], ['Try the notch', 5], ['Water the plants', 15]], at = 0; // title, timebox (min)
-    var state = 'running', done = 0, since = Date.now(); // ms already counted, and from when
-    var hero = ln.closest('section'), rest = ln.querySelector('.ln-rest'), full = ln.querySelector('.ln-full');
-    var btn = function (k) { return hero.querySelector('[data-do="' + k + '"]'); };
-    var say = function (t) { hero.querySelector('[data-say]').textContent = t; };
-    var icons = { pause: btn('pause').innerHTML, done: btn('done').innerHTML, play: '<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5.5 3.6v8.8L12.4 8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>' };
-    var elapsed = function () { return done + (state === 'running' ? Date.now() - since : 0); };
-    function time() {
-      var ms = elapsed(), box = tasks[at] ? tasks[at][1] * 60000 : 1, over = ms > box;
-      var t = over ? '+' + mmss(Math.floor((ms - box) / 1000)) : mmss(Math.floor(ms / 1000));
-      if (state === 'paused') t = 'Paused · ' + t;
-      ln.classList.toggle('over', over && state === 'running');
-      ln.style.setProperty('--p', Math.min(1, ms / box));
-      ln.querySelectorAll('.ntime').forEach(function (e) { e.textContent = t; });
-    }
-    function draw() {
-      var idle = state === 'next' || state === 'empty', task = tasks[at];
-      ln.classList.toggle('running', state === 'running');
-      ln.classList.toggle('paused', state === 'paused');
-      ln.classList.toggle('idle', idle);
-      var title = task ? task[0] : "What's the one thing?";
-      rest.querySelector('.ln-lead').textContent = state === 'next' ? 'Next' : '';
-      rest.querySelector('.nt').textContent = title;
-      var big = full.querySelector('.nt');
-      big.textContent = title;
-      if (idle) {
-        var sub = document.createElement('small');
-        sub.textContent = task ? 'Next up · ~' + task[1] + 'm' : 'Nothing planned right now';
-        big.appendChild(sub);
-      }
-      // Running / paused: Pause, Done, Hide. Next: Start, Hide.
-      btn('pause').hidden = idle;
-      btn('pause').innerHTML = state === 'paused' ? icons.play : icons.pause;
-      btn('pause').setAttribute('aria-label', state === 'paused' ? 'Resume' : 'Pause');
-      btn('done').hidden = state === 'empty';
-      btn('done').innerHTML = state === 'next' ? icons.play : icons.done;
-      btn('done').setAttribute('aria-label', state === 'next' ? 'Start ' + title : 'Mark done');
-      time();
-    }
-    var act = {
-      pause: function () {
-        done = elapsed(); since = Date.now();
-        state = state === 'paused' ? 'running' : 'paused';
-        say(state === 'paused' ? 'Paused' : 'Running');
-      },
-      done: function () {
-        done = 0; since = Date.now();
-        if (state === 'next') { state = 'running'; say('Started ' + tasks[at][0]); return; }
-        at += 1;
-        state = tasks[at] ? 'next' : 'empty';
-        say(tasks[at] ? 'Done. Next: ' + tasks[at][0] : 'Done. Nothing planned.');
-      },
-      hide: function () { hidden(true); btn('show').focus({ preventScroll: true }); },
-      show: function () { hidden(false); }
-    };
-    function hidden(on) {
-      ln.classList.toggle('gone', on);
-      btn('show').hidden = !on;
-      hero.querySelector('[data-hint]').hidden = on;
-    }
-    Object.keys(act).forEach(function (k) { btn(k).addEventListener('click', function () { act[k](); draw(); }); });
-    draw();
-    setInterval(time, 1000);
   });
 
   // ---- The product shot: a task is typed and added, looped while on screen (a
