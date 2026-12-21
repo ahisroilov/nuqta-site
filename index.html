@@ -16,7 +16,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="preload" href="fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -48,28 +49,15 @@
     <p class="fine">Pay once. One license for 3 PCs. Windows 11.</p>
   </div>
 
-  <div class="wide shot">
-    <div class="monitor">
-      <div class="fit screen" data-w="860" data-sm="664" data-h="520" data-max="1.4" role="img" aria-label="A monitor showing Motif on Windows. The notch at the top of the screen shows the task Write the quarterly report with its timer. Below it the Command bar is open: Call the bank ~15m is being typed, with chips for Today and 15 minutes, above today's tasks.">
-        <div class="mock scene typing" aria-hidden="true" data-shot>
-          <img class="scene-wall" src="img/wallpaper.webp" alt="" width="2000" height="1250" decoding="async">
-          <div class="notch live"><span class="nd"></span><span class="nt">Write the quarterly report</span><span class="ntime" data-timer="18:40">18:40</span><span class="nline"><i style="width:41%"></i></span></div>
-          <div class="cbar">
-            <div class="cb-in"><span class="adot"></span><span class="ph">Add to the queue, or pick what is next</span><span class="typed">Call the bank ~15m</span><span class="caret"></span></div>
-            <div class="cb-tokens on"><span class="chip acc">Today</span><span class="chip">15 min</span></div>
-            <div class="cb-line"></div>
-            <div class="cb-now"><span class="dot"></span>Write the quarterly report<span class="done">Done</span></div>
-            <div class="cb-row sel"><span class="tm">16:30</span><span class="ring"></span><span class="ttl">Rehearse the talk</span><span class="meta">· 1/3 steps</span><span class="chip">45m</span></div>
-            <div class="cb-group">Any time</div>
-            <div class="cb-row"><span class="tm"></span><span class="ring"></span><span class="ttl">Renew the domain</span><span class="late">Thu 19</span><span class="chip">15m</span></div>
-            <div class="cb-row cb-new"><span class="tm"></span><span class="ring"></span><span class="ttl">Call the bank</span><span class="chip">15m</span></div>
-            <div class="cb-foot foot-idle"><span><b class="kbd">↑↓</b>Select</span><span><b class="kbd">↵</b>Start</span><span><b class="kbd">Ctrl ↵</b>Add and start</span><span><b class="kbd">Ctrl D</b>Done</span></div>
-            <div class="cb-foot foot-type"><span><b class="kbd">↵</b>Add</span><span><b class="kbd">Ctrl ↵</b>Add and start</span><span><b class="kbd">Tab</b>To Inbox</span></div>
-          </div>
-        </div>
-      </div>
+  <div class="wide">
+    <div class="video">
+      <video autoplay muted loop playsinline preload="metadata" width="1600" height="900" poster="img/motif-notch.webp"
+        aria-label="A Windows desktop with Motif's notch at the top. The pointer hovers the notch, it opens, and the + button brings up the Command bar. 'Reply to beta users ~25m' is typed, Ctrl and Enter start it, and the view moves in on the notch, which now shows the new task with its timer running.">
+        <source src="img/motif-notch.webm" type="video/webm">
+        <source src="img/motif-notch.mp4" type="video/mp4">
+        <img src="img/motif-notch.webp" width="1600" height="900" alt="Motif's notch: a new task is typed and starts in the notch">
+      </video>
     </div>
-    <div class="stand" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -395,6 +383,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

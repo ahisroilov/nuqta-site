@@ -15,7 +15,8 @@
   <meta property="og:image:alt" content="Motif. Your focus, beautifully pinned. Below, a Windows screen with the notch and the Command bar, and a task being typed.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="preload" href="fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -36,7 +37,6 @@
   <div class="wide">
    <div class="doc-hero">
     <h1 class="h-xl">Every feature, explained</h1>
-    <p class="lead" style="max-width:36em">The long version of the home page. For step-by-step help, read the <a href="guide.html">guide</a>.</p>
     <nav class="jump" aria-label="On this page">
       <a href="#notch">The notch</a>
       <a href="#command">Command bar</a>
@@ -105,7 +105,7 @@
         <p>You can start typing the moment you press the shortcut. Motif catches every key, even before the bar has finished opening.</p>
       </div>
     </div>
-    <div class="reveal">
+    <div>
       <div class="fit" data-w="640" data-h="520" role="img" aria-label="The Command bar with a task being typed, chips under it for 45 minutes and a repeat on Monday, Wednesday and Friday, and today's tasks below.">
         <div class="mock cbar" aria-hidden="true">
           <div class="cb-in"><span class="adot"></span><span class="typed">Gym ~45m every mon wed fri</span><span class="caret" style="margin-left:-10px"></span></div>
@@ -134,7 +134,7 @@
         <p>Dropped tasks stay on your calendar with a line through them, so you can always see what really happened that day.</p>
       </div>
     </div>
-    <div class="reveal">
+    <div>
       <div class="fit" data-w="640" data-h="500" role="img" aria-label="The switch prompt: Switch tasks? Now: Write the quarterly report, 23 minutes in focus. Next: Reply to design notes. The current task is: Done, Not finished yet, or No longer needed.">
         <div class="mock cbar" aria-hidden="true" style="padding:0">
           <div class="sw">
@@ -165,7 +165,7 @@
       </div>
       <p class="lead">Keep unscheduled tasks in the Inbox and drag them onto a Day, Week, or Month calendar (snapping to 15-minute increments). Completed focus sessions stay logged on the timeline.</p>
     </div>
-    <div class="hub-preview reveal" role="img" aria-label="A week in the Task Hub showing completed focus sessions, planned tasks, and the current session.">
+    <div class="hub-preview" role="img" aria-label="A week in the Task Hub showing completed focus sessions, planned tasks, and the current session.">
       <div class="mock win hub" aria-hidden="true">
         <aside class="hub-side">
           <div class="hub-logo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -205,14 +205,15 @@
     </figure>
 
     <div class="hub-features">
-      <div class="hub-feature">
+      <div class="hub-feature hub-feature-wide">
         <div class="hub-feature-copy">
           <h3>Month overview</h3>
           <p>See daily focus totals alongside color-coded chips for completed, dropped, planned, active, and recurring tasks.</p>
         </div>
-        <div class="mock month reveal" role="img" aria-label="November 2026 in the Task Hub, with color-coded tasks and focus time by day.">
-          <div class="month-head"><b>November 2026</b><span>42 done · 39h 46m focus</span></div>
+        <div class="mock month" role="img" aria-label="November 2026 in the Task hub: 42 tasks done and 39 hours of focus. Each day shows its focus time and one or two tasks: done, active, planned, dropped or repeating. Today is Friday the 20th.">
+          <div class="month-head"><b>November 2026</b><span>42 done · 39h focus</span></div>
           <div class="m-grid" data-month></div>
+          <div class="m-key"><span>Done</span><span class="active">Active</span><span class="plan">Planned</span><span class="drop">Dropped</span><span class="rep" data-rep>Repeats</span></div>
         </div>
       </div>
       <div class="hub-feature hub-feature-reversed">
@@ -220,7 +221,7 @@
           <h3>Task details panel</h3>
           <p>Click any task to edit its schedule, timebox, subtasks, notes (with clickable links), and past focus sessions.</p>
         </div>
-        <div class="mock task-example reveal" role="img" aria-label="Task details for Prepare the workshop slides, with a 45-minute timebox, 32 minutes logged, three steps, and notes.">
+        <div class="mock task-example" role="img" aria-label="Task details for Prepare the workshop slides, with a 45-minute timebox, 32 minutes logged, three steps, and notes.">
           <div class="p-head"><span class="dc"></span><b>Prepare the workshop slides</b><span>•••</span></div>
           <div class="p-chips"><span class="chip">Today</span><span class="chip">16:30</span><span class="chip">~45m</span></div>
           <div class="p-story">
@@ -295,7 +296,7 @@
         <p>It covers 07:00 to 22:00, Monday through Sunday. Each cell shows the average score of the sessions started in that hour. If there isn't enough data yet, it tells you exactly how many days remain.</p>
       </div>
     </div>
-    <div class="reveal">
+    <div>
       <div class="fit" data-w="640" data-h="430" role="img" aria-label="The focus map: a weekday by hour grid in shades of indigo, darkest on Tuesday to Thursday between 10:00 and 12:00, with the insight 'Your deepest focus: Tue - Thu, 10:00 - 12:00'.">
         <div class="mock card fmap" aria-hidden="true">
           <div class="insight"><small>YOUR DEEPEST FOCUS</small><b>Tue - Thu, 10:00 - 12:00</b><span>Average automatic focus score of your sessions over the last 8 weeks.</span></div>
@@ -318,7 +319,7 @@
         <p>There is an optional one-key mood check-in. It's for your own reference and never affects your focus score.</p>
       </div>
     </div>
-    <div class="reveal">
+    <div>
       <div class="fit c" data-w="560" data-h="440" role="img" aria-label="The Break window: Break, 7:42 left, a softly glowing circle, 'Rest your eyes', and the buttons +5 minutes and Start next session.">
         <div class="mock brk" aria-hidden="true">
           <div class="brk-head"><span class="adot"></span><span>Break</span><span>7:42 left</span></div>
@@ -339,7 +340,7 @@
       <h2 class="h-sec">A streak that lets you take days off</h2>
       <p class="lead">Complete one focus session a day to keep your streak going, with no reminder nags or penalties for taking days off.</p>
     </div>
-    <div class="reveal" style="max-width:760px">
+    <div style="max-width:760px">
       <div class="fit" data-w="640" data-h="300" role="img" aria-label="The streak card: a blue Two weeks medal, 16 day streak, Today is counted, Best 16 days, 2 rest tokens, the next medal Three weeks in 5 more days, and this week with Monday to Friday checked and Sunday as a rest day.">
         <div class="mock card streak" aria-hidden="true">
           <img class="med" src="img/medals/medal-14.svg" alt="">
@@ -361,7 +362,7 @@
       <div><b>Rest days</b><span>Set recurring rest days (Sunday by default) that never break your streak.</span></div>
       <div><b>2 tokens</b><span>Earn 1 rest token for every 7 counted days (up to 2 banked). Missing a day uses one automatically.</span></div>
     </div>
-    <div class="medal-strip reveal" style="margin-top:88px" aria-label="All 20 medals, from bronze to royal gold">
+    <div class="medal-strip" style="margin-top:88px" aria-label="All 20 medals, from bronze to royal gold">
       <div class="medal-track">
         <figure><img src="img/medals/medal-welcome.svg" alt="Welcome medal"><figcaption>Welcome</figcaption></figure>
         <figure><img src="img/medals/medal-5.svg" alt="5 days"><figcaption>5 days</figcaption></figure>
@@ -400,7 +401,7 @@
         <p>Your PCs then share one task list, and each one can have its own task in focus.</p>
       </div>
     </div>
-    <div class="reveal">
+    <div>
       <div class="fit" data-w="640" data-h="237" role="img" aria-label="Settings: Google Drive synced 2 minutes ago, and the Motif license activated on this PC.">
         <div class="mock card set" aria-hidden="true">
           <div class="set-sect">CONNECTORS</div>
@@ -435,7 +436,7 @@
   <div class="wide">
     <div class="sec-head">
       <h2 class="h-sec">The shortcuts you'll use most</h2>
-      <p class="lead">Every action in Motif has a keyboard shortcut. Here are the essentials.</p>
+      <p class="lead">Every action in Motif has a keyboard shortcut.</p>
     </div>
     <div class="kgrid">
       <div class="kcard"><h3>Anywhere</h3>
@@ -492,6 +493,6 @@
     <div><p class="foot-h">Legal</p><a href="privacy.html">Privacy policy</a><a href="mailto:ah.isroilov@gmail.com">Contact</a></div>
   </div>
 </footer>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

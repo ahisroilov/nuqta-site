@@ -1,8 +1,7 @@
 // Motif site: scaled illustrations, scroll reveals and the small live bits
-// (the header, the product shot, the highlights). No libraries.
+// (the header, the video, the highlights). No libraries.
 (function () {
   'use strict';
-  document.documentElement.classList.add('js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- Header: hides after 8px of scrolling down, returns after 8px up
@@ -40,11 +39,9 @@
       var w = +el.dataset.w || m.offsetWidth;
       var h = +el.dataset.h || m.offsetHeight;
       var max = +el.dataset.max || 1;
-      // data-sm: on narrow screens only the middle of the picture is shown.
-      var view = el.clientWidth < 700 && +el.dataset.sm || w;
-      var s = Math.min(max, el.clientWidth / view);
+      var s = Math.min(max, el.clientWidth / w);
       var centred = el.classList.contains('c');
-      m.style.transform = (view < w ? 'translateX(' + (view - w) / 2 * s + 'px) ' : '') + (centred ? 'translateX(-50%) ' : '') + 'scale(' + s + ')';
+      m.style.transform = (centred ? 'translateX(-50%) ' : '') + 'scale(' + s + ')';
       if (centred) m.style.transformOrigin = '50% 0';
       el.style.height = Math.ceil(h * s) + 'px';
     });
@@ -93,43 +90,38 @@
   }
   document.querySelectorAll('[data-week]').forEach(week);
 
-  // ---- Month: November 2026, Monday first, today = Fri 20.
+  // ---- Month: November 2026, Monday first, today = Fri 20. An example month:
+  // at most two short names a day (14 letters, so nothing is ever cut).
   function month(el) {
-    var wd = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
-    var out = wd.map(function (d) { return '<div class="wd">' + d + '</div>'; }).join('');
-    // Day: [minutes in focus, finished tasks shown, "+n more"]; '~' = dropped.
+    // Day: [hours in focus, chips]. Chip: 'name' = done, or [status, name, time].
+    // The hours and today's one add up to the 39h in features.html.
     var D = {
-      1: [25, 'Plan November'], 2: [170, 'Set up the test laptop', 'Write API docs', 1], 3: [205, 'Write API docs', 'Fix the login crash'],
-      4: [140, 'Interview notes', 'Answer support emails'], 5: [225, 'Draft the blog post', 'Fix the tray icon', 2], 6: [95, 'Look back at the week'],
-      7: [0, 'Repair the bike'], 9: [180, 'Plan the week', 'Refactor the timer', 1], 10: [215, 'Test on a slow PC', 'Edit the blog post', 1],
-      11: [130, 'Translate the FAQ', 'Buy printer paper'], 12: [60, 'Read the contract', '~Redo the logo'], 13: [160, 'Send two invoices', 'Look back at the week'],
-      14: [40, 'Back up the photos'], 15: [0, 'Cook for the week'], 16: [190, 'Plan the week', 'Rewrite the install guide', 2],
-      17: [160, 'Design the pricing page', 'Answer support emails', 1], 18: [145, 'Fix the sync bug', 'Write release notes', 1], 19: [185, 'Record the demo', 'Update the changelog', 2]
+      2: [3, 'Plan the week', 'Write API docs'], 3: [3.5, 'Fix login bug', 'Test slow PC'], 4: [2.5, 'User interview'],
+      5: [4, 'Draft the post', 'Fix tray icon'], 9: [3, 'Plan the week', 'Sort receipts'], 10: [3.5, 'Edit the post'],
+      12: [2.5, 'Read contract', ['drop', 'Redo the logo']], 13: [3, 'Send invoices', 'Week review'], 14: [2, 'Back up photos'],
+      16: [3, 'Plan the week', 'Install guide'], 17: [2.5, 'Pricing page'], 18: [2.5, 'Fix sync bug', 'Release notes'],
+      19: [3, 'Record demo', 'Tax papers'], 20: [0, ['active', 'Write report'], ['rep', 'Gym']],
+      23: [0, ['plan', 'Invoices', '09:00'], ['rep', 'Gym']], 24: [0, ['plan', 'Dentist', '11:30']], 25: [0, ['rep', 'Gym']],
+      27: [0, ['plan', 'Demo', '10:00'], ['rep', 'Gym']], 30: [0, ['rep', 'Gym']]
     };
-    var span = function (m) { return m < 60 ? m + 'm' : Math.floor(m / 60) + 'h ' + (m % 60 < 10 ? '0' : '') + m % 60 + 'm'; };
-    for (var i = 0; i < 35; i++) {
-      var day = i - 5; // Oct 26 = -5 .. Nov 29 = 29
-      var label = day < 1 ? 26 + i : day;
-      var out_ = day < 1, cls = 'cell' + (out_ ? ' out' : '') + (day === 20 ? ' td' : '');
-      var dow = i % 7, chips = '', focus = '';
-      if (!out_ && day < 20) {
-        (D[day] || [0]).forEach(function (x, n) {
-          if (!n) focus = x ? span(x) : '';
-          else if (typeof x === 'number') chips += '<span class="m-more">+' + x + ' more</span>';
-          else chips += '<span class="mc ' + (x[0] === '~' ? 'dr' : 'dn') + '">' + x.replace('~', '') + '</span>';
-        });
-      } else if (day === 20) {
-        focus = '1h 01m';
-        chips = '<span class="mc fo"><span class="t">now</span> Quarterly report</span><span class="mc"><span class="t">16:30</span> Rehearse</span><span class="m-more">+3 more</span>';
-      } else if (!out_) {
-        if (day === 23) chips += '<span class="mc"><span class="t">09:00</span> Newsletter</span>';
-        if (day === 24) chips += '<span class="mc"><span class="t">11:30</span> Renew passport</span>';
-        if (day === 25) chips += '<span class="mc">Try the new mic</span>';
-        if (dow === 0 || dow === 2 || dow === 4) chips += '<span class="mc up"><span class="t">18:30</span> Gym</span>';
-      }
-      out += '<div class="' + cls + '"><div class="d">' + (day === 20 ? '<b>20</b>' : label) + (focus ? '<small>' + focus + '</small>' : '') + '</div>' + chips + '</div>';
+    var wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    var out = wd.map(function (d) { return '<div class="wd">' + d + '</div>'; }).join('');
+    for (var i = 0; i < 42; i++) {
+      var day = i - 5; // Oct 26 = -5 .. Dec 6 = 36
+      if (day < 1 || day > 30) { out += '<div class="m-day out"><div class="d">' + (day < 1 ? day + 31 : day - 30) + '</div></div>'; continue; }
+      var x = D[day] || [0], h = x[0];
+      out += '<div class="m-day' + (day === 20 ? ' td' : '') + (day > 15 && day < 23 ? ' this-week' : '') + '"><div class="d"><i>' + wd[i % 7] + '</i><b>' + day + '</b>' +
+        (h ? '<small>' + Math.floor(h) + 'h' + (h % 1 ? ' 30m' : '') + '</small>' : '') + '</div>';
+      x.slice(1).forEach(function (t) {
+        if (typeof t === 'string') t = ['done', t];
+        out += '<div class="mc ' + t[0] + '">' + (t[0] === 'rep' ? REP : '') + (t[2] ? '<time>' + t[2] + '</time>' : '') + t[1] + '</div>';
+      });
+      out += (h ? '<div class="bar" style="--w:' + h / 4 * 100 + '%"></div>' : '') + '</div>';
     }
     el.innerHTML = out;
+    // As a strip (narrow screens) it opens on today.
+    var now = el.querySelector('.td');
+    el.scrollLeft = now.offsetLeft - el.offsetLeft - (el.clientWidth - now.offsetWidth) / 2;
   }
   document.querySelectorAll('[data-month]').forEach(month);
 
@@ -162,40 +154,29 @@
     if (t && !reduce) { var c = t.cloneNode(true); c.setAttribute('aria-hidden', 'true'); s.appendChild(c); }
   });
 
-  // ---- Timers drawn in pictures (count up, mm:ss).
-  function mmss(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
-  document.querySelectorAll('[data-timer]').forEach(function (el) {
-    var p = el.dataset.timer.split(':'), s = +p[0] * 60 + +p[1];
-    if (!reduce) setInterval(function () { el.textContent = mmss(++s); }, 1000);
-  });
-
-  // ---- The product shot: a task is typed and added, looped while on screen (a
-  // still frame with reduced motion).
-  document.querySelectorAll('[data-shot]').forEach(function (root) {
-    if (reduce || !('IntersectionObserver' in window)) return;
-    var typed = root.querySelector('.typed'), toks = root.querySelector('.cb-tokens'), text = typed.textContent, timers = [];
-    var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
-    function add() { typed.textContent = ''; toks.classList.remove('on'); root.classList.remove('typing'); root.classList.add('added'); }
-    function run() {
-      timers = [];
-      root.classList.remove('typing', 'added');
-      toks.classList.remove('on');
-      typed.textContent = '';
-      for (var i = 1; i <= text.length; i++) (function (i) {
-        at(1200 + i * 85, function () { typed.textContent = text.slice(0, i); root.classList.add('typing'); });
-      })(i);
-      var end = 1200 + text.length * 85;
-      at(end + 120, function () { toks.classList.add('on'); });
-      at(end + 2200, add);
-      at(end + 6000, run);
+  // ---- The video: plays only while it can be seen. With reduced motion it waits
+  // on its poster for a click.
+  document.querySelectorAll('.video video').forEach(function (v) {
+    if (reduce) {
+      v.autoplay = false;
+      v.load(); // back to the poster if it had already started
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'video-play';
+      b.setAttribute('aria-label', 'Play the video');
+      b.innerHTML = '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>';
+      b.addEventListener('click', function () { b.remove(); v.controls = true; v.focus(); v.play(); });
+      v.parentNode.appendChild(b);
+      return;
     }
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        timers.forEach(clearTimeout);
-        // The page arrives with the task typed: add it first, then loop.
-        if (e.isIntersecting) { at(root.classList.contains('typing') ? 2600 : 600, add); at(6400, run); }
-      });
-    }, { threshold: 0.2 }).observe(root.parentElement);
+    var seen = true;
+    function sync() {
+      if (!seen || document.hidden) { v.pause(); return; }
+      var p = v.play();
+      if (p) p.catch(function () {}); // autoplay refused: the poster stays
+    }
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.1 }).observe(v);
   });
 
   // ---- Highlights: the arrows move one card; swipe and the arrow keys scroll too.
@@ -215,19 +196,79 @@
     ends();
   });
 
-  // ---- Reveal on scroll.
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.reveal').forEach(function (r) { io.observe(r); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); });
-  }
-
   fitAll();
   window.addEventListener('resize', fitAll);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+
+  // ---- Scroll reveal: blocks fade up once as they arrive (DESIGN.md, Motion).
+  // A block is a list of elements that move together; the first one is watched.
+  if ('IntersectionObserver' in window && !reduce) (function () {
+    var ROWS = '.split, .aside, .notch-row, .details, .cols, .steps-row, .hub-intro, .hub-feature, .hub-workflows, .kgrid, .nots';
+    var blocks = [], moved = false;
+    var add = function (els, i, watch) { blocks.push({ els: els, i: i || 0, watch: watch || els[0] }); };
+    var kids = function (el) { return [].filter.call(el.children, function (e) { return e.offsetWidth; }); };
+    // A row's children follow each other; a new line starts again at 0.
+    function row(el) {
+      var top = null, n = 0;
+      kids(el).forEach(function (k) {
+        n = top !== null && Math.abs(k.offsetTop + k.offsetHeight / 2 - top) < k.offsetHeight / 2 ? n + 1 : 0;
+        top = k.offsetTop + k.offsetHeight / 2;
+        add([k], Math.min(n, 3));
+      });
+    }
+    // Otherwise: a heading takes the text after it along (all of it, with rest).
+    function column(el, rest) {
+      var open = null;
+      kids(el).forEach(function (k) {
+        if (k.matches(ROWS)) { open = null; row(k); }
+        else if (k.matches('.hub-features')) { open = null; column(k); }
+        else if (/^H[1-3]$/.test(k.tagName)) add(open = [k]);
+        else if (open && (rest || k.tagName === 'P')) open.push(k);
+        else { open = null; add([k]); }
+      });
+    }
+    document.querySelectorAll('main section > *').forEach(function (el) {
+      if (el.matches('.hl-track')) el.querySelectorAll('.hl').forEach(function (c, n) { add([c], Math.min(n, 3), el); });
+      else if (el.matches('.hl-head, .hero > *, .closing > *')) add([el]);
+      else if (el.matches(ROWS)) row(el);
+      else column(el);
+    });
+    document.querySelectorAll('.doc, .tale').forEach(function (el) { column(el, true); });
+    document.querySelectorAll('.log-item').forEach(function (el) { add([el]); });
+
+    function each(b, fn) { b.els.forEach(fn); }
+    function show(b, still) {
+      io.unobserve(b.watch);
+      blocks = blocks.filter(function (x) { return x !== b; });
+      each(b, function (e) { if (still) e.classList.remove('rv'); else { e.style.setProperty('--i', b.i); e.classList.add('in'); } });
+    }
+    // Everything down to `limit` (px from the top of the window) is simply there.
+    function settle(limit) { blocks.slice().forEach(function (b) { if (b.watch.getBoundingClientRect().top < limit) show(b, true); }); }
+    function jump(hash) {
+      var t = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (t) settle(t.getBoundingClientRect().top + window.innerHeight);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        // Moved by the browser, not the reader (a restored position, #faq): no animation.
+        if (e.isIntersecting) blocks.filter(function (b) { return b.watch === e.target; }).forEach(function (b) { show(b, !moved); });
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (n) {
+      window.addEventListener(n, function () { moved = true; }, { passive: true, once: true });
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (a && a.pathname === location.pathname) jump(a.hash);
+    });
+    window.addEventListener('hashchange', function () { jump(location.hash); });
+    blocks.forEach(function (b) { each(b, function (e) { e.classList.add('rv'); }); });
+    settle(window.innerHeight);
+    jump(location.hash);
+    blocks.forEach(function (b) { io.observe(b.watch); });
+    document.documentElement.classList.add('js-reveal');
+  })();
 })();

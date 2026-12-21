@@ -28,11 +28,10 @@ The current copy and content are strong (honest, concrete, specific). Keep them.
 
 | Current | Problem | Target |
 |---|---|---|
-| Inter 700 headlines, tight | Looks like every Apple-clone / AI-generated SaaS page | Light serif display (300), Inter only for UI and body |
+| Inter 700 headlines, tight | Looks like every Apple-clone / AI-generated SaaS page | Light serif display (300), Google Sans Flex for UI and body |
 | Pure white `#fff` everywhere, gray `#f5f5f7` sections | Sterile, no mood | Cream paper + warm sunken tones + dark "night" sections |
 | Indigo accent on nav button, CTA, step numbers, links | Default "AI indigo", diluted across chrome | Indigo only inside product UI; CTAs are ink/cream pills |
 | One tone (light) top to bottom | No rhythm, page feels flat and long | Alternating tones: night → paper → night card → paper → night |
-| Blue/orange abstract wallpaper in monitor | Generic stock gradient | Dim, warm atmospheric wallpaper or photo, low saturation |
 | Step numbers "1 2 3" in indigo sans | Template pattern | Serif numerals, ink-3 color |
 | Section headings left, 40px bold | Template pattern | Serif 300, large, sometimes two-tone (second line muted) |
 
@@ -91,17 +90,18 @@ Rules:
 | Role | Font | Notes |
 |---|---|---|
 | Display (h1-h3, big numbers, stat values, serif numerals) | **Fraunces** (variable, Google Fonts) at weight **300**, `font-variation-settings: "opsz" 144, "SOFT" 50, "WONK" 0` | Free stand-in for the light editorial serif Plasma uses (ABC Arizona, commercial). If budget allows later, a licensed light serif can replace it by changing one token. |
-| UI + body | **Inter** (variable) at **400 / 500 only** | Never 600/700. Weight is not how we create hierarchy; size and color are. |
-| Product mockups | Inter (matches the Windows app) | Mockups may use 600 because they mirror the real app. |
+| UI + body | **Google Sans Flex** (variable, Google Fonts, OFL) at **400 / 500 only**, `font-optical-sizing: auto` | Never 600/700. Weight is not how we create hierarchy; size and color are. Until the display serif is in place it also sets the headings, at 500. |
+| Product mockups | **Geist** (the Windows app's own font) | Mockups may use 600-700 because they mirror the real app. Never outside mockups. |
 
 ```css
 :root {
   --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Google Sans Flex", "GSF Fallback", "Segoe UI", system-ui, sans-serif;  /* --font in style.css */
+  --font-app: "Geist", "Segoe UI", system-ui, sans-serif;                                /* product mockups only */
 }
 ```
 
-Self-host both as `woff2` with `font-display: swap`, subset to Latin. Preload the display font used in the hero.
+Self-host everything as `woff2` in `fonts/` with its OFL text, `font-display: swap`, Latin subset. Preload Google Sans Flex on every page. `GSF Fallback` / `GSF Fallback Large` are Segoe UI with adjusted metrics (`size-adjust`, `ascent-override`), so text does not move when the font arrives.
 
 ### Scale (measured from Plasma, adapted, fluid between 375px and 1440px)
 
@@ -111,14 +111,14 @@ Self-host both as `woff2` with `font-display: swap`, subset to Latin. Preload th
 | `--t-h2` | `clamp(38px, 3vw + 24px, 58px)` | 1.02 | -0.032em | section headings |
 | `--t-h3` | `clamp(30px, 1.6vw + 22px, 42px)` | 1.1 | -0.03em | card titles, FAQ heading on mobile |
 | `--t-stat` | `clamp(26px, 1vw + 20px, 30px)` | 1.2 | -0.04em | stat values (serif) |
-| `--t-lead` | 18px | 26px | -0.04em | paragraph under a heading |
-| `--t-body` | 16px | 24px | -0.03em | body, list items |
-| `--t-small` | 14px | 20px | -0.02em | nav, buttons-small, captions |
+| `--t-lead` | 18px | 26px | -0.015em | paragraph under a heading |
+| `--t-body` | 16px | 24px | -0.01em | body, list items |
+| `--t-small` | 14px | 20px | 0 | nav, buttons-small, captions |
 | `--t-micro` | 12px | 16px | 0 | footnotes, legal |
 
 Rules:
 - All display text is **weight 300**. Headings are never bold.
-- Negative tracking on everything above 14px (Inter is set slightly tight across the board, which is a big part of the "premium" feel).
+- Google Sans Flex tightens itself at large sizes (optical size), so it gets little tracking: body -0.01em, lead -0.015em, sans headings -0.01em to -0.015em, 14px and below 0. Never Inter-style tight tracking. The display tracking in the table is for the serif only.
 - **Italic accent:** one word or phrase per page may be set in display italic for emphasis. The hero is the place: `Your focus, *beautifully pinned.*`
 - **Two-tone headings:** a heading may have a second line in `--ink-3` (or `--on-night-3`): "Your current task / *stays at the top of the screen*" style. Use on at most 2-3 headings.
 - **Big numbers are heroes.** Timer values (`38:12`, `+04:10`), the price (`$9.99`), and specs (`25 ms`, `54 MB`) are set in the display serif at h2-display size where they are the point of a section.
@@ -163,7 +163,7 @@ Each section declares a tone: `tone-night` or `tone-paper` (or `tone-paper-2`). 
 
 1. **Hero** - night. Dim atmospheric background (warm, low-saturation desk/workspace scene or the wallpaper darkened). No live notch. Serif h1 with italic phrase, lead, primary cream pill + glass secondary ("See it work"). Micro line: "Pay once. One license for 3 PCs. Windows 11."
 2. **Proof strip** - night. Four serif stat values with small sans labels: `25 ms` to open, `54 MB` idle, `0` notifications, `$9.99` once. (Plasma's "150+ / 20+ / 3%" pattern, but with Motif's real numbers.)
-3. **Product monitor** - transition night → paper (vertical tone gradient behind the monitor).
+3. **Product video** - in the hero, right under its buttons (see Video); transition night → paper behind it. It replaces the monitor mockup: one large product picture there, not two.
 4. **A closer look** - paper. Horizontal snap carousel, cards in `--paper-2`, radius 24px.
 5. **How it works** - paper-2. Three steps, serif numerals in `--ink-3`.
 6. **Notch states** - paper. The timer value set huge in serif as the visual anchor.
@@ -185,7 +185,7 @@ Never put two night sections next to each other except 1 → 2.
 ### Buttons (always pills)
 | Variant | Height | Padding | Font | Colors |
 |---|---|---|---|---|
-| Primary L | 56px | 16px 24px | 16px / 500 / -0.03em | paper: bg `--ink`, text `--paper` · night: bg `--on-night`, text `--ink` |
+| Primary L | 56px | 16px 24px | 16px / 500 / -0.01em | paper: bg `--ink`, text `--paper` · night: bg `--on-night`, text `--ink` |
 | Secondary L (night) | 56px | 16px 24px | same | bg `--glass` + `backdrop-filter: blur(8px)`, text `--on-night` |
 | Secondary L (paper) | 56px | 16px 24px | same | bg `--paper-3`, text `--ink` |
 | Small (nav) | 36px | 8px 16px | 14px / 500 | same rules as primary |
@@ -246,9 +246,24 @@ Serif value (`--t-stat` or larger) above a 14px sans label in `--ink-3` / `--on-
 - Must match the real Windows app exactly. They are the only place `--signal`, `--signal-soft`, `--overrun` appear.
 - The notch exists only inside mockups (never as a live element on the page). It is a black pill; on night backgrounds add a `0 0 0 1px var(--line-night)` ring.
 
+### Video (home page hero)
+- The original 12 s notch recording: `img/motif-notch.webm` + `.mp4`, 1600×900, silent. `autoplay muted loop playsinline preload="metadata"`, explicit width/height, radius 24px, page width, mockup shadow.
+- Poster = the first frame as WebP (`img/motif-notch.webp`). On phones the frame is 46:45, cropped to the middle.
+- It plays only while it is on screen and the tab is visible. `prefers-reduced-motion`: no autoplay, the poster with a 56px round play button; a click starts it with the browser's own controls.
+
+### Month overview calendar (features page)
+A calm example month, not a dense one. Full content width, under its heading.
+- **Data:** about 60% of days filled, weekends mostly empty, max 2 chips a day, never "+N more". Task names max 14 characters and never cut. Every status appears; exactly one dropped item; Gym repeats on the same weekdays. Focus totals only on past days, short (`3h`, `2h 30m`); together with today they add up to the header's total.
+- **Card:** radius 24px, 1px `--line`, padding 24px. Header: month, and `42 done · 39h focus` small and muted.
+- **Day:** min height 116px (never under 104px), padding 12px, radius 12px, very light fill, 8px between days. No grid lines. Days outside the month: a very faded number only.
+- **Chip:** height 24px, radius 8px, 1px hairline, 12px / 500, 6px status dot, 6px between chips. Done = muted dot and text; active = `--signal` dot on a soft `--signal` background; planned = hollow dot + muted time; dropped = muted, struck through; repeating = the repeat icon instead of a dot. No colored left edge.
+- **Past days:** a 3px bar at the bottom, width = focus time / 4h, `--signal` at 35%.
+- **Today:** the date in a 24px `--signal` circle, nothing else.
+- **Legend:** one row under the calendar with the 5 statuses.
+- **1060px and narrower:** only the current week, as a strip that scrolls sideways and opens on today (whole names do not fit seven columns there).
+
 ### Imagery
 - Low saturation, warm, slightly dark. Real photo of Ahror (not AI-generated).
-- Wallpaper inside the monitor: muted and warm; avoid saturated blue/orange.
 - Icons (if any): one set, 1.5px stroke, 20px, `--ink-3`. Prefer no icons in feature lists; let the headings speak.
 
 ---
@@ -265,9 +280,12 @@ Serif value (`--t-stat` or larger) above a 14px sans label in `--ink-3` / `--on-
 
 - Hover / press: `--d-base` + `--ease-out` on `background-color, color, transform`.
 - Menus, accordions: `--d-slow` opacity + height.
-- Scroll reveal: **only** section headings and product visuals, once, `opacity 0 → 1` + `translateY(12px → 0)`, `--d-reveal`, `--ease-out`. Never on body text, never staggered lists of 10 items.
-- Content must be visible without JS and when jumping to an anchor (`#faq`, `#pricing`). Reveal only elements that are below the viewport on load; anything already in view is shown immediately.
-- Hero: background fades in over 1.2s; heading appears with it. Nothing bounces, nothing loops (timers inside product mockups may tick).
+- **Scroll reveal:** content blocks fade up once, `opacity 0 → 1` + `translateY(16px → 0)`, `--d-reveal` (600ms), `--ease-out`. Only opacity and transform: no scale, blur or sideways motion.
+  - A block is a heading with its paragraph, a card, a product visual or video, a step, a stat row, a spec table, the FAQ group. Never single lines of text.
+  - Blocks side by side in one row follow each other by 70ms, max 4 steps.
+  - One shared `IntersectionObserver` in `app.js` (threshold 0.15, rootMargin `0px 0px -8% 0px`), then `unobserve`. The hidden start state exists only under `html.js-reveal`, which the script adds.
+- Content must be visible without JS and when jumping to an anchor (`#faq`, `#pricing`). Reveal only blocks that are below the viewport on load; anything already in view, or reached by a jump or a restored scroll position, is shown immediately without animation.
+- Hero: background fades in over 1.2s; heading appears with it. Nothing bounces, nothing loops, except the product video and small state dots inside product mockups.
 - Header hide/show: `translateY(-100%)` ↔ `0`, `--d-slow` + `--ease-out` (see Navigation).
 - `@media (prefers-reduced-motion: reduce)` → no transforms, no reveal, instant states.
 
@@ -288,6 +306,7 @@ Do not ship any of these:
 - Scroll animations on every element; parallax; cursor effects
 - Center-aligned long paragraphs (over 3 lines)
 - More than one italic phrase per screen
+- Text that explains the page itself ("The long version of the home page", "This page covers all of it", "Here are the essentials"), and small labels above a page heading that repeat its name. A page starts with its heading, then its content.
 
 ---
 
@@ -314,3 +333,5 @@ Do not ship any of these:
 - 2026-12-20: Initial version, based on plasma.org study and the current motiif.one audit.
 - 2026-12-20: Removed the live notch from the page (mockups only). Header is now dynamic: hides on scroll down, reappears on scroll up, tone follows the section underneath.
 - 2026-12-21: Built the dynamic header (behavior only; the new look waits for the tokens, see Navigation > Status in code) and removed the live notch. Without the notch the hero starts 96px below the header (64px on phones), like the other pages.
+- 2026-12-21: Google Sans Flex replaces the system font (and Inter in this file); Geist for product mockups. Scroll reveal on every page. The hero video is back under the buttons. Month overview calendar rebuilt (spec in section 7). Page-explaining text removed and banned.
+- 2026-12-21: Removed the monitor mockup from the home page; the video right above it already shows the notch and the Command bar.
