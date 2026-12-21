@@ -108,7 +108,7 @@ kbd, .kbd { display: inline-flex; align-items: center; justify-content: center; 
 section[id], .doc [id], .specs [id], .footnotes [id] { scroll-margin-top: 80px; }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--text); font-weight: 500; font-size: 15px; }
 .brand:hover { text-decoration: none; }
-.brand img { border-radius: 5px; }
+.brand img { display: block; }
 .nav-links { display: flex; align-items: center; gap: 22px; margin-left: auto; }
 .nav-links a { color: var(--text-2); font-size: 13.5px; }
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--text); text-decoration: none; }

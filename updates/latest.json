@@ -1,10 +1,10 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "notes": [
-    "A new app icon: a soft, plush \"m\". It is also in the tray, the installer and the welcome screen."
+    "The Task hub shows the plush icon at the top of its sidebar, with a dark version in dark mode."
   ],
   "windows": {
-    "file": "Motif_1.0.2_x64-setup.exe",
-    "signature": "untrusted comment: signature from tauri secret key\nRURAoGNc1qRG5+56ESG47k9SXHm9I8I/jbUylqPOHCShkuh4wnb1lI2UrOy8Z++vTZ4cMdDkzalF23wl1TkJPGjQYj9ke3797wU=\ntrusted comment: timestamp:1797826855\tfile:Motif_1.0.2_x64-setup.exe\tversion:1.0.2\njb3lu2Svy5jQJj6KLjQoabHF22ZC+FaOx23o51nutX3f1omjVOY/8R8Thbejt/cgU3iFw8dx4Ek/LiNDWXMtCw==\n"
+    "file": "Motif_1.0.3_x64-setup.exe",
+    "signature": "untrusted comment: signature from tauri secret key\nRURAoGNc1qRG54YwokYVKxNrMM3WjcSJ6jSllJGx+SshYAsdqr7yByElyWa7lN5cGzcuKw0wUfAVwn8ko2FRuTv/C3tQtcDtLgU=\ntrusted comment: timestamp:1797827890\tfile:Motif_1.0.3_x64-setup.exe\tversion:1.0.3\nl72ljjqXyXDrZrtwZPvqeEDdNjEmVAMNsgHCtNe7KkFWr1nneg0faFcAhLNdjfLn74+uImbzlk4WMJfyT3+IDA==\n"
   }
 }

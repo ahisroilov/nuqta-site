@@ -336,3 +336,4 @@ Do not ship any of these:
 - 2026-12-21: Google Sans Flex replaces the system font (and Inter in this file); Geist for product mockups. Scroll reveal on every page. The hero video is back under the buttons. Month overview calendar rebuilt (spec in section 7). Page-explaining text removed and banned.
 - 2026-12-21: Removed the monitor mockup from the home page; the video right above it already shows the notch and the Command bar.
 - 2026-12-21: New app icon "Plush m" (the app's DESIGN_SPEC §7.11): `icon.svg` is its flat small version (header, footer, favicon), `img/icon-160.webp` the plush render (hero, buy block, share image). FAQ answer and the guide's tray line describe the new icon.
+- 2026-12-21: The navbar brand is the plush icon at 28px (`img/icon-160.webp`), like the app's sidebar; the footer and favicon keep the flat `icon.svg`.
